@@ -1,0 +1,88 @@
+# ============================================================
+# Visual Studio & Windows build outputs — NEVER commit
+# ============================================================
+x64/
+Win32/
+Debug/
+Release/
+build/
+bin/
+obj/
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.iobj
+*.ipdb
+*.tlog
+*.log
+*.res
+*.rc.bak
+
+# Visual Studio IDE state
+.vs/
+*.vcxproj.user
+*.suo
+*.opendb
+*.sdf
+*.ipch
+*.aps
+*.ncb
+*.sln.docstates
+ipch/
+
+# ============================================================
+# Intel SGX signed enclaves and private keys — SECURITY
+# ============================================================
+*.signed.dll
+*.signed.so
+*_private.pem
+*_private_key.pem
+Enclave_private*.pem
+
+# ============================================================
+# Datasets and result files — too large / not source code
+# ============================================================
+data/
+datasets/
+*.bin
+*.npy
+*.npz
+*.h5
+*.pt
+*.pth
+*.model
+results/*.log
+results/*.jsonl
+results/*.csv
+memory_stress_results.csv
+*_measurements.csv
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+
+# ============================================================
+# OS junk
+# ============================================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ============================================================
+# Chinese-named scratch folder ("新建文件夹" = "New Folder")
+# ============================================================
+新建文件夹/
+新建文件夹 */
+新*文件夹/

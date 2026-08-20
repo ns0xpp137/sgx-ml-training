@@ -1,0 +1,158 @@
+enclave {
+    include "sgx_report.h"
+    from "TrustedLibrary/Libc.edl" import *;
+    from "TrustedLibrary/Libcxx.edl" import ecall_exception, ecall_map;
+    trusted {
+        public void ecall_train(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            double learning_rate, int n_iterations
+        );
+        public double ecall_predict(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total
+        );
+        public void ecall_get_weights(
+            [out, count=n_features] double* weights,
+            int n_features,
+            [out] double* bias
+        );
+        public void ecall_rf_train(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_trees, int max_depth
+        );
+        public double ecall_rf_predict(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total
+        );
+        public void ecall_mlp_train(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_hidden, double learning_rate, int n_epochs
+        );
+        public double ecall_mlp_predict(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total, int n_hidden
+        );
+        public void ecall_rf_debug(
+            [out, count=1] int* n_trees,
+            [out, count=1] int* tree0_nodes,
+            [out, count=1] int* tree0_root_feat,
+            [out, count=1] int* leaf_label_0,
+            [out, count=1] int* leaf_label_1
+        );
+        public void ecall_lnn_train(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_hidden, int n_steps,
+            double learning_rate, int n_epochs
+        );
+        public double ecall_lnn_predict(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_hidden, int n_steps
+        );
+        public void ecall_cfc_train(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_hidden, int n_steps,
+            double learning_rate, int n_epochs
+        );
+        public double ecall_cfc_predict(
+            [in, count=n_total] double* X,
+            [in, count=n_samples] int* y,
+            int n_samples, int n_features, int n_total,
+            int n_hidden, int n_steps
+        );
+        public double ecall_lstm_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] double* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public void ecall_lstm_predict_batch(
+            [in, count=n_total] double* X_batch,
+            [out, count=batch_size] double* y_pred,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public double ecall_cfc_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] double* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public void ecall_cfc_predict_batch(
+            [in, count=n_total] double* X_batch,
+            [out, count=batch_size] double* y_pred,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public double ecall_cfc_bb_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] double* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public void ecall_cfc_bb_predict_batch(
+            [in, count=n_total] double* X_batch,
+            [out, count=batch_size] double* y_pred,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public double ecall_cfc_mc_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] int* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public void ecall_cfc_mc_predict_batch(
+            [in, count=n_total] double* X_batch,
+            [out, count=probs_total] double* y_probs,
+            int batch_size, int seq_len, int input_size, int n_total,
+            int probs_total
+        );
+        public double ecall_cfc_bb_mc_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] int* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total
+        );
+        public void ecall_cfc_bb_mc_predict_batch(
+            [in, count=n_total] double* X_batch,
+            [out, count=probs_total] double* y_probs,
+            int batch_size, int seq_len, int input_size, int n_total,
+            int probs_total
+        );
+        public sgx_status_t ecall_lstm_init(
+            int input_size, int hidden_size, int seq_len, double learning_rate
+        );
+        public sgx_status_t ecall_cfc_init(
+            int input_size, int hidden_size, int seq_len, double learning_rate
+        );
+        public sgx_status_t ecall_cfc_bb_init(
+            int input_size, int backbone_size, int hidden_size,
+            int seq_len, double learning_rate
+        );
+        public sgx_status_t ecall_cfc_mc_init(
+            int input_size, int hidden_size, int seq_len,
+            int n_classes, double learning_rate
+        );
+        public sgx_status_t ecall_cfc_bb_mc_init(
+            int input_size, int backbone_size, int hidden_size,
+            int seq_len, int n_classes, double learning_rate
+        );
+        public sgx_status_t ecall_create_report(
+            [in] const sgx_target_info_t* target_info,
+            [out] sgx_report_t* report
+        );
+        public sgx_status_t ecall_get_mrenclave(
+            [out, count=32] uint8_t* mrenclave
+        );
+    };
+    untrusted {
+        void ocall_print_string([in, string] const char *str);
+    };
+};

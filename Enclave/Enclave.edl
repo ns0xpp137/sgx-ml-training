@@ -115,6 +115,11 @@ enclave {
             int batch_size, int seq_len, int input_size, int n_total,
             int probs_total
         );
+
+        public double ecall_cfc_mc_dp_train_batch(
+            [in, count=n_total] double* X_batch,
+            [in, count=batch_size] int* y_batch,
+            int batch_size, int seq_len, int input_size, int n_total);
         public double ecall_cfc_bb_mc_train_batch(
             [in, count=n_total] double* X_batch,
             [in, count=batch_size] int* y_batch,
@@ -140,6 +145,11 @@ enclave {
             int input_size, int hidden_size, int seq_len,
             int n_classes, double learning_rate
         );
+
+        public sgx_status_t ecall_cfc_mc_dp_init(
+            int input_size, int hidden_size, int seq_len,
+            int n_classes, double learning_rate,
+            double clip_C, double noise_sigma);
         public sgx_status_t ecall_cfc_bb_mc_init(
             int input_size, int backbone_size, int hidden_size,
             int seq_len, int n_classes, double learning_rate

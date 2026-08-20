@@ -1,8 +1,8 @@
-// ==== Winsock 冲突预防：必须在所有 include 之前 ====
+// ==== Winsock 鍐茬獊棰勯槻锛氬繀椤诲湪鎵€鏈?include 涔嬪墠 ====
 #define WIN32_LEAN_AND_MEAN
 #define _WINSOCKAPI_
 
-// ==== Mongoose HTTP 库必须在 windows.h 之前 ====
+// ==== Mongoose HTTP 搴撳繀椤诲湪 windows.h 涔嬪墠 ====
 extern "C" {
 #include "mongoose.h"
 }
@@ -24,7 +24,7 @@ using json = nlohmann::json;
 #define N_FEATURES   8
 
 sgx_enclave_id_t global_eid = 0;
-// HTTP inference server 状态
+// HTTP inference server 鐘舵€?
 static bool g_model_ready = false;
 static const int HTTP_SEQ_LEN = 30;
 static const int HTTP_N_FEATURES = 14;
@@ -32,12 +32,12 @@ static const int HTTP_N_CLASSES = 4;
 static const int HTTP_HIDDEN = 32;
 #define WIN32_LEAN_AND_MEAN
 #define _WINSOCKAPI_
-// OCall 闂傚倷娴囬褎顨ョ粙鍖¤€块梺顒€绉寸壕濠氭煟閺冨洤浜圭€?
+// OCall 闂傚倸鍊峰ù鍥敋瑜庨〃銉х矙閸柭も偓鍧楁⒑椤掆偓缁夊澹曟繝姘厽闁哄啫娲ゆ禍鍦偓?
 void ocall_print_string(const char* str) {
     printf("%s", str);
 }
 
-// 闂傚倷娴囧畷鍨叏閺夋嚚娲煛閸滀焦鏅悷婊勫灴婵?CSV 闂傚倸鍊风粈渚€骞栭锕€纾圭紒瀣紩濞差亝鏅查柛娑变簼閻?
+// 闂傚倸鍊峰ù鍥х暦閸偅鍙忛柡澶嬪殮濞差亜鐓涢柛婊€鐒﹂弲顏堟偡濠婂嫬鐏村┑?CSV 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢敃鈧壕鍦磼鐎ｎ偓绱╂繛宸簼閺呮煡鏌涘☉鍙樼凹闁?
 int load_csv(const char* filename, double* X, int* y, int* n_samples) {
     FILE* fp = fopen(filename, "r");
     if (!fp) {
@@ -46,7 +46,7 @@ int load_csv(const char* filename, double* X, int* y, int* n_samples) {
     }
 
     char line[512];
-    // 闂傚倷娴囧畷鍨叏閹绢喖绠规い鎰堕檮閸嬵亪鏌涢妷銏℃珕鐎规洘鐓￠弻娑㈠箛閸忓摜鍑归梺绋款儐閿曘垽寮婚弴鐔虹闁割煈鍠栨慨灞剧箾?
+    // 闂傚倸鍊峰ù鍥х暦閸偅鍙忛柟缁㈠枛缁犺銇勯幇鍫曟闁稿浜弻娑㈠Ψ閵忊剝鐝曢悗瑙勬礃閻擄繝寮诲☉銏犵疀闁稿繐鎽滈崙褰掓⒑缁嬫鍎愰柨鏇樺灲瀵寮撮悢铏诡啎闂佸壊鐓堥崰鏍ㄦ叏鐏炲墽绠?
     fgets(line, sizeof(line), fp);
 
     *n_samples = 0;
@@ -66,9 +66,9 @@ int load_csv(const char* filename, double* X, int* y, int* n_samples) {
     return 0;
 }
 
-// 濠电姷鏁告慨浼村垂閻撳簶鏋栨繛鎴炲焹閸嬫挸顫濋悡搴㈢彎濡ょ姷鍋涢崯顖滄崲濠靛绀嬫い鎾跺缁辨娊姊绘担鍛婂暈缂佽鍊婚埀顒佸搸閸斿秶绮嬪鍡欓檮闁告稑锕﹂崢杈ㄧ節閻㈤潧孝閻庢哎鍔戦崺鈧い鎺嗗亾妞ゆ垵娲ゅ嵄闁归偊鍏橀弸搴ㄦ煙閻愵剚缍戝ù鐘虫そ濮婃椽妫冨☉杈╁姼闂佺閰ｆ禍鍫曞箖濡　鏋庨柟鎯ь嚟閸橀亶鎮峰鍐㈤悡銈夋煏閸繍妲搁柣鎺戠仛閵囧嫰骞掗崱妞惧闂備礁鎲￠懝楣冾敄閸涘瓨绠掓繝鐢靛仦閸垶宕归崷顓犱笉?闂?
+// 婵犵數濮烽弫鍛婃叏娴兼潙鍨傞柣鎾崇岸閺嬫牗绻涢幋鐐茬劰闁稿鎸搁～婵嬫偂鎼淬垻褰庢俊銈囧Х閸嬫盯宕婊勫床婵犻潧顑呯粈瀣亜閹捐泛顎撶紒杈ㄥ▕濮婄粯鎷呴崨濠傛殘缂備浇顕ч崐濠氬焵椤掍礁鎼搁柛鏂跨Ф缁顓奸崱娆撴闂佸憡绋戦敃锕傚储鏉堛劎绡€闁汇垽娼у瓭闁诲孩鍝庨崝鎴﹀春閳ь剚銇勯幒鍡椾壕濡炪倖鍨靛ú銈呭祫闂佸綊鍋婇崗姗€寮告惔銊︾厵闁绘劦鍓氱紞鎴澝归悩铏仢婵﹥妞藉Λ鍐ㄢ槈鏉堚晛濮奸梻浣侯焾闁帮絾绂嶉崼鏇炵畺婵☆垵銆€閺嬪酣鏌熼幆褜鍤熼柛姗€浜堕幃宄邦煥閸愵€垽鎮￠妶澶嬬厪闁割偅绻嶅Σ鎼佹煟閹烘垹浠涢柕鍥у楠炴帡宕卞鎯ь棜闂傚倷绀侀幉锟犳嚌妤ｅ喚鏁勯柛娑樼摠缁犳帗绻濋悽闈涗沪闁割煈鍨跺畷褰掑捶椤撶姳绗?闂?
 void handle_missing(double* X, int n_samples, int n_features) {
-    // 闂傚倷绀侀幖顐λ囬锕€鐤炬繝濠傜墛閸嬶繝鏌曢崼婵囩┛濠殿喛娅曠换娑橆啅椤旇崵鐩庣紓浣插亾闁糕剝眉缁诲棝鏌ｉ幇顓炵祷闁抽攱妫冮弻锝夋偄閸濄儳鐤勯梺鍝勮閸婃繈骞栬ぐ鎺濇晝闁靛浚婢€閸犲﹪姊?闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸嬪鏌涢埄鍐槈闁搞劌鍊归妵鍕疀閹炬惌妫″銈庡亝濞茬喖寮婚弴锛勭杸闁哄洨鍊妷褏纾?-5闂?
+    // 闂傚倸鍊风粈渚€骞栭位鍥敃閿曗偓閻ょ偓绻濇繝鍌滃闁稿绻濋弻鏇㈠醇濠靛洨鈹涙繝娈垮枦濞呮洜鎹㈠☉姗嗗晠妞ゆ棁宕甸惄搴ｇ磽娴ｆ彃浜鹃梺绯曞墲鐪夌紒璇叉閺岋綁骞囬鐐电シ闂佹娊鏀卞Λ鍐蓟閿濆鍋勯柛婵勫劤閻ゅ嫰姊洪崫鍕潶闁稿﹥绻堥獮鏍亹閹烘繃鏅濋梺闈涙禋濠⑩偓闁哥姴锕?闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁稿顑夐弻娑㈠焺閸愵亖妲堥梺鎼炲妼閸婂綊濡甸崟顔剧杸闁圭偓鎯屽Λ鈥愁渻閵堝骸浜濇繛鑼枛瀵寮撮敍鍕澑闂佸搫娲ㄩ崐顐﹀Ψ瑜忕壕?-5闂?
     int cols_with_zeros[] = { 1, 2, 3, 4, 5 };
     for (int c = 0; c < 5; c++) {
         int j = cols_with_zeros[c];
@@ -89,10 +89,10 @@ void handle_missing(double* X, int n_samples, int n_features) {
     }
 }
 
-// 闂傚倸鍊风粈渚€骞栭銈囩煋闁哄鍤氬ú顏勎у璺猴躬濡嘲顪冮妶鍡欏⒈闁稿绋撶划鍫濈暆閸曨剛鍘搁悗骞垮劚妤犲憡绂嶅鍕╀簻闁靛瀵屽▓姗€鏌?
+// 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢妶鍥╃厠闂佸搫顦伴崵姘洪鍕幯冾熆鐠虹尨韬俊顐㈠槻椤啴濡堕崱娆忊拡闂佺顑嗙粙鎾跺垝閸繄鏆嗛柛鏇ㄥ墰閸樻悂鎮楅獮鍨姎濡ょ姴鎲＄粋宥咁煥閸曗晙绨婚梺闈涱檧鐎靛苯鈻撳鈧弻?
 void normalize(double* X, int n_samples, int n_features, int n_train) {
     for (int j = 0; j < n_features; j++) {
-        // 闂傚倸鍊风粈渚€骞夐敓鐘冲仭妞ゆ牗绋撻々鏌ユ煟閹邦剚鎯堥柡瀣╃窔閺屾洟宕煎┑鍥ь槱婵犳鍨伴崥瀣Φ閸曨垰绠婚悹铏规磪閵夆晜鐓熸い鎾跺剳闊剚鎱ㄦ繝鍌ょ吋鐎规洖宕灃濞撴艾娲﹂敍鍛繆閻愵亜鈧牠骞愰幖浣哥婵犲﹤鎳庨崹婵嬫偣閸パ冩闁哄啫鐗嗛悞鍨亜閹哄棗浜惧銈庡幖濞诧箓骞嗛弮鍫澪╅柕澹秶涓查梻鍌欒兌缁垶骞愰崫銉㈠亾濞戞帗娅囬柍褜鍓氱喊宥夋偂閿熺姴钃熼柍銉﹀墯閸氬鏌涘☉鍗炴灍闁诡喗鐟╁娲閳哄啰校闂佹悶鍔嬮崡鎶姐€?
+        // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画濡炪倖鐗楃粙鎾汇€呴弻銉︾厽闁归偊鍓氶幆鍫ユ煛鐎ｂ晝绐旈柡灞炬礋瀹曠厧鈹戦崶褜妲卞┑鐘愁問閸ㄤ即宕ョ€ｎ喖桅闁告洦鍨扮粻濠氭偣閾忚纾柕澶嗘櫆閻撶喐銇勯幘璺哄壋闂婎剦鍓氶幈銊︾節閸屻倗鍚嬮悗瑙勬礀瀹曨剝鐏冩繛鎾磋壘濞诧箓鏁嶉崨顔荤箚闁绘劦浜滈埀顒佺墵楠炴劙骞栨担鍝ヮ啈濠电姴锕ら幊搴ㄥ垂濠靛鍋ｉ柛銉戝啯顥濋梺鍝勫暙閻楀棝鎮為崹顐犱簻闁瑰搫妫楁禍鎯ь渻閵堝骸骞栨繛璇х畵楠炲棝寮崼婢晠鏌曟竟顖氱Ф娑撴煡姊婚崒娆掑厡缂侇噮鍨堕獮鎰板传閵夈垹浜炬繛鎴炲笚濞呭洭鏌嶈閸撴氨鍠婂澶嬪亗闁跨喓濮撮拑鐔兼煃閵夛箑澧柛姘儔閺屾稑鈽夐崡鐐寸亶闂佽鍠楅悷鈺侇潖濞差亝顥堥柍鍝勫暟鏍￠梻浣规偠閸斿宕￠幎濮愨偓?
         double mean = 0.0, std = 0.0;
         for (int i = 0; i < n_train; i++) mean += X[i * n_features + j];
         mean /= n_train;
@@ -102,7 +102,7 @@ void normalize(double* X, int n_samples, int n_features, int n_train) {
         }
         std = sqrt(std / n_train);
         if (std < 1e-8) std = 1.0;
-        // 闂傚倸鍊烽悞锕€顪冮崹顕呯劷闁秆勵殔缁€澶愮叓閸ャ劋绶遍柡浣革躬閺屾盯寮撮妸銉ョ缂佺偓鍎抽妶鎼佸蓟濞戙垹绠涢梻鍫熺⊕閻忓秹姊洪懝鏉跨毢濠电偐鍋撻梺鍝勭焿缂嶄焦淇婇幖浣肝ㄩ柕澶樺枙閹絾绻濋悽闈涗户闁告鍥ㄧ厐闁挎繂鎳愰弳?闂傚倸鍊风粈渚€骞栭銈囩煋闁哄鍤氬ú顏勎у璺猴躬濡嘲顪冮妶鍡欏闁告垵缍婂畷顖炲川椤旇桨绨婚梺鍝勫暙閸婄懓鈻嶉弴銏＄厱闁靛鍎崑銏ゆ煛鐏炲墽娲存鐐差儏閳规垿宕堕懜娈挎＇闂備浇顕ф鎼佹倶濮樿埖鍋傞柍銉ョ－閺嗭附淇婇妶鍛櫣閹喖姊虹€圭姵銆冪紒鈧担瑙勫弿闁靛牆顦伴埛鎴﹀级閻愭潙顎滈柛蹇撹嫰椤儻顦虫い銊ユ嚇閹?
+        // 闂傚倸鍊搁崐鐑芥倿閿曗偓椤啴宕归鍛姺闂佺鍕垫當缂佲偓婢舵劗鍙撻柛銉ｅ妺缁堕亶鏌℃担闈╄含闁哄本鐩鎾Ω閵夈儳顔掔紓浣哄亾閸庢娊濡堕幖浣歌摕婵炴垯鍨圭粻娑㈡⒒閸喓鈯曢柣蹇撶Ч濮婃椽鎳濋弶璺ㄦ婵犵數鍋愰崑鎾绘⒑閸濆嫮鐒跨紓宥勭劍娣囧﹪骞栨担鑲濄劑鏌曟径妯烘灆闁诡噯绲剧换婵嬫偨闂堟稐鎴烽梺鍛婎焼閸ャ劎鍘愰梺鎸庣箓閹虫劙寮?闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢妶鍥╃厠闂佸搫顦伴崵姘洪鍕幯冾熆鐠虹尨韬俊顐㈠槻椤啴濡堕崱娆忣潷闂佸憡鍨电紞濠傜暦椤栫偛宸濇い鏃囨〃缁ㄥ姊洪崫鍕殭闁稿﹦鎳撻埢宥夊即閵忥紕鍘遍梺闈涱焾閸庮垶宕戦姀銈嗙厸閻忕偛澧藉ú瀛橆殽閻愬樊鍎忛柍瑙勫灴瀹曞爼鎳滃▓鎸庯紘闂傚倷娴囬褎顨ラ幖浣瑰€舵慨妯垮煐閸嬪倿鏌嶉妷銉э紞闁哄棴闄勬穱濠囧Χ閸涱喖娅ｉ柟顖滃枛濮婅櫣鈧湱濮甸妴鍐磼閳ь剚鎷呯憴鍕伎闂侀潧鐗嗛ˇ浼村煕閹达箑绾ч柣鎰綑椤庢粓鏌涜箛鎾瑰妞ゎ叀鍎婚ˇ铏亜閵娿儲鍤囬柟?
         for (int i = 0; i < n_samples; i++) {
             X[i * n_features + j] = (X[i * n_features + j] - mean) / std;
         }
@@ -110,7 +110,7 @@ void normalize(double* X, int n_samples, int n_features, int n_train) {
 }
 
 
-// 闂?SGX 闂傚倸鍊烽懗鍓佸垝椤栫偑鈧啴宕ㄧ€涙ê浜辨繝鐢靛Т閸嬪﹪鎳撻崹顔氬綊鎮℃惔锝嗘喖闂?Logistic Regression 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘濠囨倵閸忓浜鹃梺鍛婃处閸撴艾鈻嶉弽顓熲拺闁告挻褰冩禍鏍煕閵婏附銇濈€殿喖鐤囩粻娑㈠箻娴ｇ儤鍤€妞ゎ厹鍔戝畷姗€鈥﹂幋婵單ㄩ梻鍌欑窔閳ь剛鍋涢懟顖炲礉椤栫偞鐓曢柍鈺佸枤濞堟梹顨ラ悙宸剶闁哄矉绲鹃幆鏂库攽閸潿鍋℃俊鐐€ら崑鍕囬悽绋跨畾濞撴埃鍋撴い銏″哺閸┾偓妞ゆ巻鍋撻柣锝呭槻鐓ゆい蹇撳缁卞爼姊洪崨濠冨闁稿鎳橀幃鐢割敍閻愮补鎷?
+// 闂?SGX 闂傚倸鍊搁崐鐑芥嚄閸撲礁鍨濇い鏍亼閳ь剙鍟村畷銊р偓娑櫭禍杈ㄧ節閻㈤潧孝闁稿锕幊鎾诲垂椤旀艾缍婇幃鈩冩償閿濆棙鍠栭梻?Logistic Regression 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮樻繝鍥ㄥ€甸柛蹇擃槸娴滈箖姊洪崨濠冨闁告挻鑹鹃埢宥夊冀椤撶啿鎷洪梺鍛婃尰瑜板啯绂嶉弽顓熺厱闁靛闄勯妵婵堚偓娈垮枛閻ゅ洨绮诲☉銏犵濞达絿鍎ら崵鈧銈庡幑閸旀垵鐣峰鈧垾锕傚箣濠靛柈銊╂⒒閸屾瑧绐旈柍褜鍓涢崑娑㈡嚐椤栫偛绀夋い鏍仦閻撴洟鏌嶉埡浣告灓婵炲牊姊归〃銉╂倷瀹割喖鍓堕梺鍝勭焿缁查箖骞嗛弬搴撴斀闁割偒娼块崑鈩冧繆閻愵亜鈧倝宕戦崟顖€鍥偨缁嬭法鐣炬繛鎾村焹閸嬫挻銇勯姀鈥冲摵闁糕斁鍋撳銈嗗坊閸嬫捇鏌ｉ敐鍛Щ閻撱倖銇勮箛鎾愁仹缂佸崬鐖煎娲川婵犲啫顦╅梺绋款儏閹虫﹢骞冮悽鍓叉晬闁绘劗琛ラ幏?
 static double baseline_sigmoid(double z) {
     if (z > 20.0) return 1.0;
     if (z < -20.0) return 0.0;
@@ -168,7 +168,7 @@ double baseline_predict(
     return (double)correct / n_samples;
 }
 // ============================================================
-// Baseline Random Forest 闂傚倷娴囬褎顨ョ粙鍖¤€块梺顒€绉寸壕濠氭煟閺冨洤浜圭€规挷绶氶弻娑㈠Ψ椤旂厧顫梺鍝勬媼閸撶喖寮诲☉銏╂晝闁挎繂娲ㄩ悾娲煟?Enclave 闂傚倸鍊风粈渚€骞夐敓鐘茬闁哄洢鍨圭粻鐘诲箹濞ｎ剙濡介柛瀣ф櫆閵囧嫰骞掗幋婵愪患缂備讲鍋撻柛宀€鍋為悡蹇撯攽閻愯尙浠㈤柍褜鍓氶〃濠囥€侀弮鍫熺劶鐎广儱妫涢崢楣冩⒑濮瑰洤鈧倝宕规潏顐犱汗鐟滃繒妲?
+// Baseline Random Forest 闂傚倸鍊峰ù鍥敋瑜庨〃銉х矙閸柭も偓鍧楁⒑椤掆偓缁夊澹曟繝姘厽闁哄啫娲ゆ禍鍦偓瑙勬尫缁舵岸寮诲☉銏犖ㄦい鏃傚帶椤亪姊洪崫鍕闁告挾鍠栧璇测槈閵忊晜鏅濋梺鎸庣箓濞层劑鎮惧ú顏呯厽?Enclave 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鑼槷闂佸搫娲㈤崹鍦不閻樿绠规繛锝庡墮婵′粙鏌涚€Ｑ勬珕闁靛洤瀚伴獮鎺楀箣濠垫劒鎮ｇ紓鍌欒閸嬫捇鏌涘畝鈧崑鐐烘偂韫囨挴鏀介柣鎰皺娴犮垽鏌嶈閸撴岸銆冩繝鍥モ偓渚€寮崼鐔哄姸閻庡箍鍎卞Λ娑㈠储妤ｅ啯鈷戞慨鐟版搐閳ь兙鍊濆畷瑙勬綇椤愮姳姹楅悷婊冪箳濡?
 // ============================================================
 
 #define BL_MAX_TREES   100
@@ -364,7 +364,7 @@ double baseline_rf_predict(
 
 
 // ============================================================
-// Baseline MLP闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸嬪鏌涘☉鍗炵仯缂?Enclave 闂傚倸鍊风粈渚€骞夐敓鐘茬闁哄洢鍨圭粻鐘碘偓骞垮劚濞层劑宕″鑸电厵缂備降鍨归弸鐔兼煕閵堝拑韬€殿喖鐖煎畷鐓庘攽閸″繑瀵栫紓鍌欒閸?
+// Baseline MLP闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁稿顑夐弻娑樷槈閸楃偟浠紓?Enclave 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鑼槷闂佸搫娲㈤崹鍦不閻樼鍋撻獮鍨姎婵炲眰鍔戝畷鈥愁潩閼哥數鍘电紓鍌欓檷閸ㄥ綊寮搁悢鍏肩厱闁靛牆鎷戦煬顒傗偓娈垮枛閻栫厧鐣烽悡搴樻斀闁糕€崇箲鐎垫牜绱撻崒娆掝唹闁?
 // ============================================================
 
 #define BL_MLP_MAX_HIDDEN 64
@@ -500,7 +500,7 @@ static double lnn_sigmoid(double z) {
     return 1.0 / (1.0 + exp(-z));
 }
 
-// 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁?alpha (闂傚倷绀侀幖顐λ囬鐐村亱濠电姴娲ょ粻浼存煙闂傚顦﹂柣顓燁殜閺屾盯鍩勯崘鍓у姺闂佽崵鍠曢～澶屾崲濠靛顥堟繛鎴濆暱婵稑顪冮妶鍌涙珦闁稿锕濠氭晲婢跺á鈺呮煏婢跺牆鍔村ù鐘荤畺閺岋綁鎮╅崘鎻掝潊闂佸搫鎳愭慨鎾偩閻戣棄唯闁宠桨绶氶崬鍫曟⒑闂堟稓绠冲┑顔惧亾閹?
+// 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂?alpha (闂傚倸鍊风粈渚€骞栭位鍥敍閻愭潙浜辨繝鐢靛Т濞层倗绮绘导瀛樼厵闂傚倸顕ˇ锕傛煟椤撶噥娈滈柡灞剧洴閸╁嫰宕橀崜褍濮洪梻浣藉吹閸犳洟锝炴径灞惧床婵犻潧顑嗛ˉ鍫熺箾閹存繂鏆卞┑顔界☉椤啴濡堕崒娑欑彟闂佺顑呴敃顏勵嚕婵犳碍鏅插璺好￠埡鍛厪濠㈣泛鐗嗛崝鏉懨归悩鑽ょ暫闁哄矉缍侀幃鈺呭礃閹绘帩娼婇梻浣告惈閹虫劖鎱ㄩ幘顔藉仼闁绘垼妫勫敮闂佸疇妗ㄧ欢姘跺船閸洘鈷戦梻鍫熺〒缁犲啿鈹戦鎯т壕闁?
 static void lnn_compute_alpha(const double* x, int nf, int nh,
     double* alpha_pre, double* alpha) {
     for (int i = 0; i < nh; i++) {
@@ -527,19 +527,19 @@ static void lnn_dhdt(const double* h, const double* x,
     }
 }
 
-// 婵犵數濮烽弫鎼佸磻閻愬搫绠板┑鐘宠壘缁€澶愭煛閸ゅ爼顣﹀Ч妤佺節閵忥絾纭炬い顓у墮椤洭寮介妸锝勭盎闂佸搫绉查崝蹇旂珶濡眹浜滈柡鍌氬皡闊剟鏌＄仦璇插闁宠棄顦埢搴ょ疀閹惧瓨鍤堥梻鍌欑窔閳ь剛鍋涢懟顖涙櫠椤栨搴ㄥ炊椤忓拋浠╅梺?dhdt 闂傚倸鍊风粈渚€骞夐敓鐘冲仭闁靛／鍛厠閻庤娲栧ú锕傦綖?
-// 缂傚倸鍊搁崐鎼佸磹閻戣姤鍊块柨鏇炲€归崑锟犳煏婢跺棙娅嗛柛?d_out (d_loss/d_dh)闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸庢銆掑锝呬壕濡炪們鍨洪敃銏犵暦椤愶箑唯鐟滃瞼绮径濞炬斀閹烘娊宕愰幇鏉跨；闁圭偓鐣禍?h, W_in, W_rec, b, x 闂傚倸鍊烽悞锕傛儑瑜版帒绀夌€光偓閳ь剟鍩€椤掍礁鍤柛銊ュ暱閳藉鎮界粙璺ㄥ姦濡炪倖甯掔€氼參鎮?
+// 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰惈缁犳澘鈹戦悩瀹犲缂佲偓婢舵劖鐓涢柛銈呯埣椤ｏ箑效濡や胶绡€闁靛骏绲剧涵鐐亜椤撗冨妞ゎ厼娲浠嬪Ω閿濆嫮鐩庨梻浣告惈缁夋煡宕濊箛鏃傜彾婵☆垱鐪规禍婊堟煛閸屾艾鐨￠棅顒夊墴閺岋紕浠︾拠鎻掝瀳闂佸疇妫勯ˇ顖炲煝鎼淬倗鐤€闁规儳鐡ㄩ崵鍫ユ⒒閸屾瑧绐旈柍褜鍓涢崑娑㈡嚐椤栨稒娅犳い鏍嚙鎼淬劌鐐婃い蹇撴媼娴犫晠姊?dhdt 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画闂侀潧锛忛崨顖滃帬闁诲氦顫夊ú鏍洪敃鍌︾稏?
+// 缂傚倸鍊搁崐鎼佸磹閹间礁纾归柣鎴ｅГ閸婂潡鏌ㄩ弴鐐测偓褰掑磻閿熺姵鐓忓璺烘濞呭棝鏌?d_out (d_loss/d_dh)闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁稿孩顨呴妴鎺戭潩閿濆懍澹曟俊鐐€戦崹娲晝閵忕姷鏆︽い鎰剁畱鍞悷婊冪灱缁厽寰勬繛鐐杸闁圭儤濞婂畷鎰板箛閺夎法锛涢梺鍦亾閻ｎ亝绂?h, W_in, W_rec, b, x 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒缁€澶屸偓鍏夊亾闁逞屽墴閸┾偓妞ゆ帊绀侀崵顒勬煕閵娿儱鏆遍柍钘夘樀閹晫绮欑捄銊ュЕ婵＄偑鍊栫敮鎺斺偓姘煎弮閹?
 static void lnn_dhdt_backward(
     const double* h, const double* x, const double* z_pre,
-    const double* d_out,  // 闂?dh 闂傚倸鍊烽悞锕傛儑瑜版帒绀夌€光偓閳ь剟鍩€椤掍礁鍤柛娆忓暣閺佹劙鎮欐笟顖涙櫆闂佸憡渚楅崰鏍礉?
+    const double* d_out,  // 闂?dh 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒缁€澶屸偓鍏夊亾闁逞屽墴閸┾偓妞ゆ帊绀侀崵顒勬煕濞嗗繐鏆ｉ柡浣瑰姍閹瑦绗熼娑欐珕闂備礁鎲℃笟妤呭窗閺嶎厼绀?
     int nh, int nf,
-    double* d_h_in,       // 闂傚倷娴囬褍霉閻戣棄鏋侀柟闂撮檷閳ь兛鐒︾换婵嬪礋椤掑浠烘俊鐐€栭幐鍫曞垂閸︻厾鐭?h 闂傚倸鍊烽悞锕傛儑瑜版帒绀夌€光偓閳ь剟鍩€椤掍礁鍤柛娆忓暣閺佹劙鎮欐笟顖涙櫆闂佸憡渚楅崰鏍礉?
+    double* d_h_in,       // 闂傚倸鍊峰ù鍥敋瑜嶉湁闁绘垼妫勯弸渚€鏌熼梻鎾闁逞屽厸閻掞妇鎹㈠┑瀣妞ゆ帒顦禒鐑樹繆閻愵亜鈧牠骞愰崼鏇炲瀭闁革富鍘鹃惌?h 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒缁€澶屸偓鍏夊亾闁逞屽墴閸┾偓妞ゆ帊绀侀崵顒勬煕濞嗗繐鏆ｉ柡浣瑰姍閹瑦绗熼娑欐珕闂備礁鎲℃笟妤呭窗閺嶎厼绀?
     double* dW_in, double* dW_rec, double* db)
 {
     for (int i = 0; i < nh; i++) d_h_in[i] = -d_out[i];  // dh/dh = -1
 
     for (int i = 0; i < nh; i++) {
-        // tanh 闂傚倷娴囬褔鏌婇敐鍜佺劷鐟滄柨鐣烽妷褉鍋撻敐搴℃灈婵?
+        // tanh 闂傚倸鍊峰ù鍥敋瑜旈弻濠囨晲閸滀胶鍔烽悷婊勬煥閻ｇ兘濡疯閸嬫捇鏁愭惔鈩冪亪濠?
         double t = tanh(z_pre[i]);
         double d_z = d_out[i] * (1.0 - t * t);
 
@@ -556,7 +556,7 @@ static void lnn_dhdt_backward(
     }
 }
 
-// 濠电姷鏁搁崑鐐哄垂閸洖绠伴柟缁㈠枛绾惧鏌熼幆褏鎽犻柛?RK4 + 濠电姷鏁搁崕鎴犲緤閽樺娲晜閻愵剙搴婇梺绋跨灱閸嬬偤宕戦妶澶嬬厪濠电姴绻愰々顒勬煃缂佹ɑ鈷愰柕鍥у楠炴﹢宕￠悙鍏哥棯闂備焦瀵х粙鎾诲窗閺嶎厼钃熼柨婵嗘啒閻旂厧鍨傛い鏃€鍎崇敮鍧楁⒒娓氣偓閳ь剛鍋涢懟顖炲储閸濄儳纾奸棅顒佸絻閳ь剚顨呭嵄闁归偊鍏橀弸搴ㄦ煙閻愵剚缍戝ù鐘虫そ濮婃椽妫冨☉杈╁姼闂佺锕ラ〃濠囧箠濠靛洢鍋呴柛鎰ㄦ櫇閸樺崬鈹戦悙鍙夘棞缂佺粯甯掗悺顓㈡⒒娴ｇ瓔鍤冮柛鐘愁殘閸掓帒顓奸崶锝呬壕闂傚牊绋忛崑銏ゆ煙椤旇娅婇柟鐓庣秺椤㈡洟濮€閻樿櫕鐝﹂梻?
+// 婵犵數濮烽弫鎼佸磻閻愬搫鍨傞柛顐ｆ礀缁犱即鏌熺紒銏犳灈缁炬儳顭烽弻鐔煎箚瑜忛幗鐘绘煕?RK4 + 婵犵數濮烽弫鎼佸磿閹寸姴绶ら柦妯侯棦濞差亝鏅滈柣鎰靛墮鎼村﹪姊虹粙璺ㄧ伇闁稿鍋ゅ畷鎴﹀Χ婢跺鍘繝鐢靛Т缁绘劙銆呴鍕厓缂備焦蓱閳锋劙鏌曢崶褍顏鐐达耿瀹曪繝鎮欓崗鍝ユ／闂傚倷鐒︾€笛呯矙閹捐绐楅柡宥庡幖閽冪喖鏌ㄥ┑鍡樺晵闁绘梻鍘ч崹鍌涖亜閺冣偓閸庡磭鏁崸妤佲拻濞撴埃鍋撻柍褜鍓涢崑娑㈡嚐椤栫偛鍌ㄩ柛婵勫劤绾惧ジ妫呴浣哥祷闁逞屽墯椤ㄥ懎宓勯梺褰掑亰閸忔﹢寮告惔銊︾厵闁绘劦鍓氱紞鎴澝归悩铏仢婵﹥妞藉Λ鍐ㄢ槈鏉堚晛濮奸梻浣侯焾閿曘儵銆冩繝鍥х疇婵犻潧娲㈤崑鍛存煕閹般劍娅囬柛妯哄船閳规垿鎮欓崣澶樻缂備胶绮敮鎺楁偤椤撱垺鈷掑ù锝囩摂閸ゅ啴鏌涢悩鎰佹畼闁告帗甯掗濂稿炊閿濆懍澹曢梻鍌氱墛缁嬪繘宕戦姀銈嗙厵妞ゆ棁顫夊▍濠囨煙閻撳海绉烘い銏℃礋婵偓闁绘娅曢悵锕傛⒒?
 typedef struct {
     double k1[LNN_MAX_HIDDEN], k2[LNN_MAX_HIDDEN];
     double k3[LNN_MAX_HIDDEN], k4[LNN_MAX_HIDDEN];
@@ -589,14 +589,14 @@ static void lnn_rk4_step_save(
         h_new[i] = h[i] + (alpha[i] / 6.0) * (st->k1[i] + 2 * st->k2[i] + 2 * st->k3[i] + st->k4[i]);
 }
 
-// RK4 闂傚倸鍊风粈渚€骞夐敓鐘冲仭闁靛／鍛厠闂佸湱铏庨崰鏍不閺嶃劎绡€濠电姴鍊搁鈺傘亜閺囶澀鎲鹃柡宀嬬到铻ｉ柟绋挎捣瑜把囨煟韫囨捇鐛滅紒缁樼箞瀵濡搁妷銏☆潔濠电偛妫欓崹褰掑矗濠靛牏纾?d_h_new 缂傚倸鍊搁崐鐑芥嚄閼稿灚鍙忛柣銏℃偠閳ь剙鍟村畷銊╁级閹存繃鍎?d_h闂傚倸鍊风欢姘焽瑜嶈灋闁哄啠鍋撻摶鐐存叏濠靛浂娴塴pha闂傚倸鍊风欢姘焽瑜嶈灋闁哄啫鐗婇崵鍕煕椤愶絾绀冮柛瀣典簼閵囧嫰寮崹顔规寖闂佹椿鍘介幐濠氬Φ閸曨垰鍐€闁靛鍊楃换浣糕攽閻愮儤锛熺紒顔界懇閻?
+// RK4 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画闂侀潧锛忛崨顖滃帬闂備礁婀遍搹搴ㄥ窗閺嶎偆涓嶉柡宥冨妿缁♀偓婵犵數濮撮崐鎼侇敂閳哄倶浜滈柡鍥舵線閹查箖鏌″畝瀣埌閾伙綁鏌熺粙鎸庢崳鐟滄妸鍥ㄧ厽闊洦鎹囬悰婊呯磼缂佹绠炵€殿喖顭锋俊鎼佸Ψ閵忊槅娼旀繝鐢靛仜濡瑩宕硅ぐ鎺戠煑婵犻潧鐗忕壕?d_h_new 缂傚倸鍊搁崐鎼佸磹閻戣姤鍤勯柤绋跨仛閸欏繘鏌ｉ姀鈩冨仩闁逞屽墮閸熸潙鐣烽妸鈺佺骇闁瑰瓨绻冮崕?d_h闂傚倸鍊搁崐椋庢濮橆剦鐒界憸宥堢亱闂佸搫鍟犻崑鎾绘懚閻愬瓨鍙忔繝闈涙祩濞村〈pha闂傚倸鍊搁崐椋庢濮橆剦鐒界憸宥堢亱闂佸搫鍟悧濠囧吹閸曨垱鐓曟い鎰剁稻缁€鍐煕鐎ｅ吀绨奸柕鍥у瀵剟宕归瑙勫瘱闂備焦妞块崢浠嬪箰婵犳艾桅闁告洦鍨伴崘鈧梺闈涱焾閸婃鎹㈡担绯曟斀闁绘劗鍎ら敍鐔虹磼椤旂晫鎳囬柣?
 static void lnn_rk4_step_backward(
     const double* h, const double* x,
     int nh, int nf,
     const double* alpha,
-    const double* d_h_new,   // 闂傚倷娴囬褍霉閻戣棄鏋侀柟闂撮檷閳ь兛鐒︾换婵嬪礋椤掑浠烘俊鐐€栭幐鍫曞垂閸︻厾鐭嗛柛鏇ㄥ灡閻擄綁鐓崶銊ュ毈婵炲吋鍔欓弻锝夋晲閸儱鎽甸梺閫涚┒閸斿秶鎹㈠┑鍥ㄥ劅闁挎稑瀚崫妤呮⒑?
+    const double* d_h_new,   // 闂傚倸鍊峰ù鍥敋瑜嶉湁闁绘垼妫勯弸渚€鏌熼梻鎾闁逞屽厸閻掞妇鎹㈠┑瀣妞ゆ帒顦禒鐑樹繆閻愵亜鈧牠骞愰崼鏇炲瀭闁革富鍘鹃惌鍡涙煕閺囥劌鐏￠柣鎿勭秮閻擃偊宕堕妸銉ユ瘓濠电偛鍚嬮崝娆撳蓟閿濆鏅查柛顐犲劚閹界敻姊洪柅娑氣敀闁告柨绉堕幑銏犫攽閸ャ劌鍔呴梺鎸庣☉鐎氼亪宕Δ鍛拺?
     const RK4State* st,
-    double* d_h_in,          // 闂傚倷娴囬褍霉閻戣棄鏋侀柟闂撮檷閳ь兛鐒︾换婵嬪礋椤掑浠烘俊鐐€栭幐鍫曞垂閸︻厾鐭?h 闂傚倸鍊烽悞锕傛儑瑜版帒绀夌€光偓閳ь剟鍩€椤掍礁鍤柛娆忓暣閺佹劙鎮欐笟顖涙櫆闂佸憡渚楅崰鏍礉?
+    double* d_h_in,          // 闂傚倸鍊峰ù鍥敋瑜嶉湁闁绘垼妫勯弸渚€鏌熼梻鎾闁逞屽厸閻掞妇鎹㈠┑瀣妞ゆ帒顦禒鐑樹繆閻愵亜鈧牠骞愰崼鏇炲瀭闁革富鍘鹃惌?h 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒缁€澶屸偓鍏夊亾闁逞屽墴閸┾偓妞ゆ帊绀侀崵顒勬煕濞嗗繐鏆ｉ柡浣瑰姍閹瑦绗熼娑欐珕闂備礁鎲℃笟妤呭窗閺嶎厼绀?
     double* d_alpha,
     double* dW_in, double* dW_rec, double* db)
 {
@@ -608,7 +608,7 @@ static void lnn_rk4_step_backward(
     for (int i = 0; i < nh; i++)
         d_alpha[i] += d_h_new[i] * (st->k1[i] + 2 * st->k2[i] + 2 * st->k3[i] + st->k4[i]) / 6.0;
 
-    // 闂?k 闂傚倸鍊烽悞锕傛儑瑜版帒绀夌€光偓閳ь剟鍩€椤掍礁鍤柛娆忓暣閺佹劙鎮欐笟顖涙櫆闂佸憡渚楅崰鏍礉閸涘瓨鈷戦柟绋垮椤ュ棝鏌涚€ｎ偄濮夌紒顕嗙到椤繘骞欑欢鍝秈 = d_h_new * alpha/6 * (1 or 2)
+    // 闂?k 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒缁€澶屸偓鍏夊亾闁逞屽墴閸┾偓妞ゆ帊绀侀崵顒勬煕濞嗗繐鏆ｉ柡浣瑰姍閹瑦绗熼娑欐珕闂備礁鎲℃笟妤呭窗閺嶎厼绀夐柛娑樼摠閳锋垿鏌熺粙鍨劉妞ゃ儱妫濋弻娑氣偓锝庡亜婵绱掗鍡欏埌妞ゎ偄绻橀獮娆戞閸濈 = d_h_new * alpha/6 * (1 or 2)
     double d_k1[LNN_MAX_HIDDEN], d_k2[LNN_MAX_HIDDEN];
     double d_k3[LNN_MAX_HIDDEN], d_k4[LNN_MAX_HIDDEN];
     for (int i = 0; i < nh; i++) {
@@ -621,7 +621,7 @@ static void lnn_rk4_step_backward(
     // k4 = f(h + a*k3)
     double d_h_k3[LNN_MAX_HIDDEN];
     lnn_dhdt_backward(st->h_k3, x, st->z_k4, d_k4, nh, nf, d_h_k3, dW_in, dW_rec, db);
-    // 闂?h闂傚倸鍊风欢姘焽瑜嶈灋闁哄啫鐗嗙粈?闂傚倸鍊风欢姘焽瑜嶈灋闁哄倹顑欓崯鍛亜瑜忛悘鎻綼
+    // 闂?h闂傚倸鍊搁崐椋庢濮橆剦鐒界憸宥堢亱闂佸搫鍟悧鍡欑矆?闂傚倸鍊搁崐椋庢濮橆剦鐒界憸宥堢亱闂佸搫鍊归娆撳疮閸涱喓浜滅憸蹇涙倶閹荤都
     for (int i = 0; i < nh; i++) {
         d_h_in[i] += d_h_k3[i];
         d_k3[i] += d_h_k3[i] * alpha[i];
@@ -663,7 +663,7 @@ void baseline_lnn_train(
     if (n_steps > LNN_MAX_STEPS) n_steps = LNN_MAX_STEPS;
     bl_lnn_rand = 98765;
 
-    // Xavier 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟畷鏌ユ煕瀹€鈧崕鎴犵礊閺嶎厽鐓欓柣妤€鐗婄欢鑼磼閳?
+    // Xavier 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯顖氱暦閺屻儲鐓曠€光偓閳ь剟宕曢幋鐘电闁哄稁鍘介悡娆撴煟濡も偓閻楀﹦娆㈤懠顒傜＜闁?
     for (int i = 0; i < n_hidden * n_features; i++)
         bl_lnn_W_in[i] = lnn_rand_xavier(n_features);
     for (int i = 0; i < n_hidden * n_hidden; i++)
@@ -676,7 +676,7 @@ void baseline_lnn_train(
         bl_lnn_W_out[i] = lnn_rand_xavier(n_hidden);
     bl_lnn_b_out = 0.0;
 
-    // 闂傚倸鍊风粈渚€骞夐敓鐘茶摕闁挎繂顦粈澶屸偓骞垮劚椤︻垶鎮為崹顐犱簻闁硅揪绲剧涵鑸点亜閿旇偐鐣甸柡宀嬬稻楠炲﹪鏌涢弮鈧崹鐢告偩?
+    // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鑼舵憰闂佹寧绻傞ˇ顖滅矆婢跺备鍋撻獮鍨姎妞わ富鍨堕幃鐐哄垂椤愮姳绨婚梺纭呮彧缁插墽娑甸懜鐐逛簻闁挎棁鍋愰悾鐢告煛瀹€瀣ɑ妤犵偛锕弻娑㈠籍閳ь剟宕归悽鍛婂仼?
     double* h_history = (double*)malloc((n_steps + 1) * n_hidden * sizeof(double));
     double* alpha_pre = (double*)malloc(n_samples * n_hidden * sizeof(double));  // not needed in batch, but per-sample is ok
     RK4State* rk_history = (RK4State*)malloc(n_steps * sizeof(RK4State));
@@ -692,7 +692,7 @@ void baseline_lnn_train(
     double alpha_pre_s[LNN_MAX_HIDDEN];
 
     for (int epoch = 0; epoch < n_epochs; epoch++) {
-        // 婵犵數濮烽弫鎼佸磻閻愬搫绠伴柟闂寸缁犵姵淇婇姘ュ仺鐟滅増甯掔壕濂告煟閹邦垰鐨烘い鎾炽偢濮婃椽鏌呴悙鑼跺濠⒀冾嚟閳ь剚顔栭崰鏍倶濮橆剦鍤楅柛鏇ㄥ幐閸嬫捇鏁愰崨顖欑驳濠电偞娼欏ú顓㈠蓟?
+        // 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰惈缁犱即鏌熼梻瀵割槮缂佺姷濮垫穱濠囶敍濮樸儱浠洪悷婊呭鐢帞澹曟總鍛婄厽闁归偊鍨伴惃鐑樸亜閹剧偨鍋㈡慨濠冩そ閺屽懘鎮欓懠璺侯伃婵犫拃鍐惧殶闁逞屽墯椤旀牠宕伴弽顓熷€舵慨姗嗗墻閸ゆ鏌涢弴銊ュ箰闁稿鎹囬弫鎰板川椤栨瑧椹虫繝鐢靛仦濞兼瑥煤椤撱垹钃?
         for (int i = 0; i < n_hidden * n_features; i++) dW_in[i] = 0;
         for (int i = 0; i < n_hidden * n_hidden; i++) dW_rec[i] = 0;
         for (int i = 0; i < n_hidden; i++) db[i] = 0;
@@ -704,10 +704,10 @@ void baseline_lnn_train(
         for (int s = 0; s < n_samples; s++) {
             const double* x = &X[s * n_features];
 
-            // 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁?alpha
+            // 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂?alpha
             lnn_compute_alpha(x, n_features, n_hidden, alpha_pre_s, alpha);
 
-            // ===== 闂傚倸鍊风粈渚€骞夐敓鐘茬闁告縿鍎抽惌鎾绘煙缂併垹鏋涚紒?=====
+            // ===== 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鑼唶闂佸憡绺块崕鎶芥儗閹剧粯鐓欑紓浣靛灩閺嬫稓绱?=====
             for (int i = 0; i < n_hidden; i++) h_history[i] = 0.0;
             for (int t = 0; t < n_steps; t++) {
                 lnn_rk4_step_save(&h_history[t * n_hidden], x,
@@ -716,14 +716,14 @@ void baseline_lnn_train(
                     &rk_history[t]);
             }
 
-            // 闂傚倷绀侀幖顐λ囬鐐村亱濠电姴娲ょ粻浼存煙闂傚顦﹂柛姘愁潐閵囧嫰骞樼捄鐩掆剝绻?
+            // 闂傚倸鍊风粈渚€骞栭位鍥敍閻愭潙浜辨繝鐢靛Т濞层倗绮绘导瀛樼厵闂傚倸顕ˇ锕傛煕濮樻剚娼愰柕鍥у楠炴鎹勯惄鎺嗗墲缁?
             double z_out = bl_lnn_b_out;
             for (int i = 0; i < n_hidden; i++)
                 z_out += bl_lnn_W_out[i] * h_history[n_steps * n_hidden + i];
             double pred = lnn_sigmoid(z_out);
             double error = pred - (double)y[s];
 
-            // ===== 闂傚倸鍊风粈渚€骞夐敓鐘冲仭闁靛／鍛厠闂佸湱铏庨崰鏍不閺嶃劎绡€濠电姴鍊绘晶娑㈡煛閸滀礁澧柟渚垮妼铻ｉ柧蹇曟缁辩偟绱撻崒姘卞妞ゎ厾鍏樺璇测槈閵忕姷顓哄┑鐘绘涧濞诧箓宕曢幘缁樷拺?=====
+            // ===== 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画闂侀潧锛忛崨顖滃帬闂備礁婀遍搹搴ㄥ窗閺嶎偆涓嶉柡宥冨妿缁♀偓婵犵數濮撮崐缁樻櫠濞戙垺鐓涢柛婊€绀佹晶顖炴煙娓氬灝濡奸摶锝夋煣韫囨洘顏熺紒杈╁仧缁辨捇宕掑鍗烆暫濡炪値鍘鹃崗妯侯嚕鐠囨祴妲堥柕蹇曞Х椤撳搫鈹戦悩缁樻锭婵炶绠撳畷鏇㈠箻缂佹ǚ鎷?=====
             for (int i = 0; i < n_hidden; i++)
                 dW_out[i] += error * h_history[n_steps * n_hidden + i];
             db_out_acc += error;
@@ -732,7 +732,7 @@ void baseline_lnn_train(
             double dh[LNN_MAX_HIDDEN];
             for (int i = 0; i < n_hidden; i++) dh[i] = error * bl_lnn_W_out[i];
 
-            // BPTT 闂傚倸鍊搁崐椋庢閿熺姴纾婚柛娑卞枤閳瑰秹鏌ц箛姘兼綈鐎规洘鐓￠弻娑㈠箛闂堟稒鐏堢紓渚囧亜缁夊綊寮诲☉銏╂晝闁挎繂妫涢ˇ銊╂⒑閹稿海銆掗柛鐘冲姍楠?
+            // BPTT 闂傚倸鍊搁崐鎼佸磹妞嬪孩顐介柨鐔哄Т绾惧鏌涘☉鍗炴灓闁崇懓绉归弻褑绠涘鍏肩秷閻庤娲橀悡锟犲蓟濞戙垹绠涢梻鍫熺⊕閻忓牏绱撴笟鍥т簻缂佸缍婂璇测槈閵忊晜鏅濋梺鎸庣箓濡盯藝閵娾晜鈷戦柟绋挎捣閵嗘帡鏌涢悩鍐插妤?
             double d_alpha[LNN_MAX_HIDDEN] = { 0 };
             for (int t = n_steps - 1; t >= 0; t--) {
                 double dh_in[LNN_MAX_HIDDEN];
@@ -755,7 +755,7 @@ void baseline_lnn_train(
             }
         }
 
-        // 婵犵數濮甸鏍窗閺嶎厸鈧箓顢楅崟顐㈢€梺瑙勵問閸犳帡宕戦幘缁樺仭闁规鍣槐鐐烘⒑閻熸澘绾фい銊ユ楠炲繘宕ㄩ婊呯厯濠电偛妫涢崑鎾诲煕?
+        // 濠电姷鏁告慨鐢割敊閺嶎厼绐楅柡宥庡幐閳ь剨绠撻、妤呭礋椤愩垻鈧參姊虹憴鍕靛晱闁哥姵甯″畷鎴﹀箻缂佹ê浠梺瑙勵問閸ｎ垳妲愰悙鐑樷拺闁荤喐婢樼痪褎銇勯妸銉︻棦妤犵偛绻樺畷銊╊敍濠婂懐鍘繝鐢靛仜濡盯宕戦幘璇茬厱?
         double clip = 50.0;
         for (int i = 0; i < n_hidden * n_features; i++) {
             if (dW_in[i] > clip) dW_in[i] = clip;
@@ -768,7 +768,7 @@ void baseline_lnn_train(
             if (dW_rec[i] < -clip) dW_rec[i] = -clip;
         }
 
-        // 闂傚倸鍊风粈渚€骞栭鈷氭椽濡舵径瀣槐闂侀潧艌閺呮盯鎷戦悢灏佹斀闁绘ê寮堕幖鎰版煟椤撶噥娈滈柡灞剧〒娴狅箓宕滆婵洤鈹?
+        // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢埛姘そ婵¤埖寰勭€ｎ亙妲愰梻渚€娼ц墝闁哄懏鐩幏鎴︽偄鐏忎焦鏂€闂佺粯锚瀵爼骞栭幇鐗堢厽妞ゆ挾鍣ュ▓婊堟煛鐏炲墽銆掑ù鐙呯畵瀹曟粏顦┑顔兼搐閳?
         double lr_n = learning_rate / n_samples;
         for (int i = 0; i < n_hidden * n_features; i++) {
             bl_lnn_W_in[i] -= lr_n * dW_in[i];
@@ -1041,7 +1041,7 @@ double baseline_cfc_predict(
 }
 
 // ============================================================
-// C-MAPSS 閺佺増宓侀崝鐘烘祰閿涘牐顕伴崣鏍︾癌鏉╂稑鍩楅弬鍥︽閿?
+// C-MAPSS 闁轰胶澧楀畵渚€宕濋悩鐑樼グ闁挎稑鐗愰浼村矗閺嶏妇鐧岄弶鈺傜☉閸╂寮崶锔筋偨闁?
 // ============================================================
 
 struct CMAPSSData {
@@ -1089,7 +1089,7 @@ void free_cmapss(CMAPSSData* data) {
 // HTTP Inference Server
 // ============================================================
 
-// 训练模型（先训好放在内存里，供 /predict 调用）
+// 璁粌妯″瀷锛堝厛璁ソ鏀惧湪鍐呭瓨閲岋紝渚?/predict 璋冪敤锛?
 static bool train_model_for_inference() {
     printf("[HTTP] Loading CinC 2017 training data...\n");
 
@@ -1118,7 +1118,7 @@ static bool train_model_for_inference() {
     }
 
     const int BATCH_SIZE = 32;
-    const int EPOCHS = 30;  // 30 epochs 快速训练
+    const int EPOCHS = 30;  // 30 epochs 蹇€熻缁?
     int* indices = (int*)malloc(N * sizeof(int));
     for (int i = 0; i < N; i++) indices[i] = i;
 
@@ -1190,7 +1190,7 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
         return;
     }
 
-    // 1. 解析 JSON body
+    // 1. 瑙ｆ瀽 JSON body
     std::string body(hm->body.buf, hm->body.len);
     json req;
     try {
@@ -1202,7 +1202,7 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
         return;
     }
 
-    // 2. 验证 features 字段存在并且形状对
+    // 2. 楠岃瘉 features 瀛楁瀛樺湪骞朵笖褰㈢姸瀵?
     if (!req.contains("features") || !req["features"].is_array()) {
         mg_http_reply(c, 400, "Content-Type: application/json\r\n",
             "{\"error\":\"'features' array required\"}\n");
@@ -1224,7 +1224,7 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
         }
     }
 
-    // 3. 展平为 double 数组
+    // 3. 灞曞钩涓?double 鏁扮粍
     double X[HTTP_SEQ_LEN * HTTP_N_FEATURES];
     for (int t = 0; t < HTTP_SEQ_LEN; t++) {
         for (int f = 0; f < HTTP_N_FEATURES; f++) {
@@ -1232,7 +1232,7 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
         }
     }
 
-    // 4. 调 ECALL 推理，同时计时
+    // 4. 璋?ECALL 鎺ㄧ悊锛屽悓鏃惰鏃?
     double probs[HTTP_N_CLASSES];
     auto t0 = std::chrono::high_resolution_clock::now();
     ecall_cfc_mc_predict_batch(global_eid, X, probs, 1,
@@ -1250,7 +1250,7 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
     }
     const char* class_names[4] = { "N", "A", "O", "~" };
 
-    // 6. 构造 JSON response
+    // 6. 鏋勯€?JSON response
     json response = {
         {"prediction", class_names[best]},
         {"class_index", best},
@@ -1268,20 +1268,64 @@ static void handle_predict(struct mg_connection* c, struct mg_http_message* hm) 
     mg_http_reply(c, 200, "Content-Type: application/json\r\n",
         "%s\n", resp_body.c_str());
 
-    printf("[HTTP] /predict → %s (%.1f%% confidence, %.1f μs)\n",
+    printf("[HTTP] /predict 鈫?%s (%.1f%% confidence, %.1f 渭s)\n",
         class_names[best], best_p * 100, latency_us);
 }
 
-// 主 handler：路由分发
+// Forward declarations for HTTP handlers
+static void handle_health(struct mg_connection *c);
+static void handle_info(struct mg_connection *c);
+static void handle_predict(struct mg_connection *c, struct mg_http_message *hm);
+static void handle_static_file(struct mg_connection *c, const char* filename);
+static void handle_samples_list(struct mg_connection *c);
+static void handle_sample_waveform(struct mg_connection *c, int id);
+static void handle_sample_predict(struct mg_connection *c, int id);
+
 static void http_handler(struct mg_connection* c, int ev, void* ev_data) {
     if (ev == MG_EV_HTTP_MSG) {
         struct mg_http_message* hm = (struct mg_http_message*)ev_data;
 
-        if (mg_match(hm->uri, mg_str("/health"), NULL)) {
+        // 鏍硅矾寰?-> index.html
+        if (mg_match(hm->uri, mg_str("/"), NULL)) {
+            handle_static_file(c, "index.html");
+        }
+        // 闈欐€佹枃浠?/static/*
+        else if (mg_match(hm->uri, mg_str("/static/#"), NULL)) {
+            // 鎻愬彇 /static/ 鍚庨潰鐨勬枃浠跺悕
+            char fname[128];
+            int prefix_len = 8; // "/static/"
+            int len = hm->uri.len - prefix_len;
+            if (len > 0 && len < 127) {
+                memcpy(fname, hm->uri.buf + prefix_len, len);
+                fname[len] = '\0';
+                handle_static_file(c, fname);
+            }
+            else {
+                mg_http_reply(c, 404, "", "Not found\n");
+            }
+        }
+        // API 绔偣
+        else if (mg_match(hm->uri, mg_str("/health"), NULL)) {
             handle_health(c);
         }
         else if (mg_match(hm->uri, mg_str("/info"), NULL)) {
             handle_info(c);
+        }
+        else if (mg_match(hm->uri, mg_str("/api/samples"), NULL)) {
+            handle_samples_list(c);
+        }
+        // /api/samples/{id}/waveform
+        else if (mg_match(hm->uri, mg_str("/api/samples/*/waveform"), NULL)) {
+            // 鎻愬彇 id
+            const char* p = hm->uri.buf + 13; // "/api/samples/"
+            int id = atoi(p);
+            handle_sample_waveform(c, id);
+        }
+        // /api/samples/{id}/predict
+        else if (mg_match(hm->uri, mg_str("/api/samples/*/predict"), NULL)) {
+            const char* p = hm->uri.buf + 13;
+            int id = atoi(p);
+            handle_sample_predict(c, id);
         }
         else if (mg_match(hm->uri, mg_str("/predict"), NULL)) {
             if (mg_strcasecmp(hm->method, mg_str("POST")) == 0) {
@@ -1298,11 +1342,241 @@ static void http_handler(struct mg_connection* c, int ev, void* ev_data) {
     }
 }
 
+
+// ============================================================
+// Static file serving
+// ============================================================
+
+static const char* g_static_root = "static";  // 闈欐€佹枃浠剁洰褰?
+
+static const char* get_mime_type(const char* filename) {
+    const char* dot = strrchr(filename, '.');
+    if (!dot) return "application/octet-stream";
+    if (strcmp(dot, ".html") == 0) return "text/html; charset=utf-8";
+    if (strcmp(dot, ".css") == 0) return "text/css";
+    if (strcmp(dot, ".js") == 0) return "application/javascript";
+    if (strcmp(dot, ".json") == 0) return "application/json";
+    if (strcmp(dot, ".png") == 0) return "image/png";
+    if (strcmp(dot, ".svg") == 0) return "image/svg+xml";
+    if (strcmp(dot, ".ico") == 0) return "image/x-icon";
+    return "application/octet-stream";
+}
+
+// 杩斿洖 static/ 鐩綍涓嬬殑鏂囦欢
+static void handle_static_file(struct mg_connection* c, const char* filename) {
+    char fullpath[512];
+    snprintf(fullpath, sizeof(fullpath), "%s/%s", g_static_root, filename);
+
+    // 鍩烘湰鐨勮矾寰勯亶鍘嗛槻寰?
+    if (strstr(filename, "..") || strchr(filename, ':')) {
+        mg_http_reply(c, 400, "", "Bad request\n");
+        return;
+    }
+
+    FILE* fp = fopen(fullpath, "rb");
+    if (!fp) {
+        mg_http_reply(c, 404, "Content-Type: application/json\r\n",
+            "{\"error\":\"file not found: %s\"}\n", filename);
+        return;
+    }
+    fseek(fp, 0, SEEK_END);
+    long size = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+
+    char* data = (char*)malloc(size);
+    fread(data, 1, size, fp);
+    fclose(fp);
+
+    const char* mime = get_mime_type(filename);
+    char headers[256];
+    snprintf(headers, sizeof(headers),
+        "Content-Type: %s\r\nContent-Length: %ld\r\n", mime, size);
+    mg_http_reply(c, 200, headers, "%.*s", (int)size, data);
+    free(data);
+}
+
+// ============================================================
+// Test data serving (for the web UI)
+// ============================================================
+
+static double* g_test_features = nullptr;   // (N, T, F) flat
+static int* g_test_labels = nullptr;
+static float* g_test_waves = nullptr;   // (N, WAVE_POINTS) flat
+static int     g_n_test = 0;
+static int     g_wave_points = 3000;
+
+static bool load_test_data_for_ui() {
+    // 鍔犺浇鐗瑰緛
+    FILE* fp = fopen("cinc2017_4cls_test.bin", "rb");
+    if (!fp) { printf("[HTTP] test.bin not found\n"); return false; }
+    int header[3];
+    fread(header, sizeof(int), 3, fp);
+    g_n_test = header[0];
+    int T = header[1], F = header[2];
+    size_t total = (size_t)g_n_test * T * F;
+    g_test_features = (double*)malloc(total * sizeof(double));
+    g_test_labels = (int*)malloc(g_n_test * sizeof(int));
+    fread(g_test_features, sizeof(double), total, fp);
+    fread(g_test_labels, sizeof(int), g_n_test, fp);
+    fclose(fp);
+    printf("[HTTP] Loaded %d test features\n", g_n_test);
+
+    // 鍔犺浇娉㈠舰
+    fp = fopen("cinc2017_test_waveforms.bin", "rb");
+    if (!fp) { printf("[HTTP] waveforms.bin not found\n"); return false; }
+    int wh[2];
+    fread(wh, sizeof(int), 2, fp);
+    if (wh[0] != g_n_test) {
+        printf("[HTTP] warning: waveform n=%d != feature n=%d\n", wh[0], g_n_test);
+    }
+    g_wave_points = wh[1];
+    size_t wtotal = (size_t)wh[0] * g_wave_points;
+    g_test_waves = (float*)malloc(wtotal * sizeof(float));
+    fread(g_test_waves, sizeof(float), wtotal, fp);
+    fclose(fp);
+    printf("[HTTP] Loaded %d waveforms (%d points each)\n", wh[0], g_wave_points);
+    return true;
+}
+
+// GET /api/samples  -> 杩斿洖娴嬭瘯鏍锋湰鍒楄〃锛堝垎椤碉紝鎴栬€呭彧杩斿洖鍓?N 涓瘡绫绘牱鏈級
+static void handle_samples_list(struct mg_connection* c) {
+    if (!g_test_labels) {
+        mg_http_reply(c, 503, "Content-Type: application/json\r\n",
+            "{\"error\":\"test data not loaded\"}\n");
+        return;
+    }
+
+    // 鍙繑鍥炴瘡绫诲墠 10 涓牱鏈紝閬垮厤鍝嶅簲澶ぇ
+    const int PER_CLASS = 10;
+    const char* class_names[4] = { "N", "A", "O", "~" };
+
+    json samples = json::array();
+    int per_class_count[4] = { 0 };
+
+    for (int i = 0; i < g_n_test; i++) {
+        int c_lbl = g_test_labels[i];
+        if (per_class_count[c_lbl] >= PER_CLASS) continue;
+        per_class_count[c_lbl]++;
+        samples.push_back({
+            {"id", i},
+            {"true_label", c_lbl},
+            {"true_class", class_names[c_lbl]}
+            });
+        int total = 0;
+        for (int k = 0; k < 4; k++) total += per_class_count[k];
+        if (total >= PER_CLASS * 4) break;
+    }
+
+    json response = {
+        {"samples", samples},
+        {"per_class_limit", PER_CLASS},
+        {"total_test_samples", g_n_test}
+    };
+    std::string body = response.dump();
+    mg_http_reply(c, 200, "Content-Type: application/json\r\n", "%s\n", body.c_str());
+}
+
+// GET /api/samples/{id}/waveform  -> 杩斿洖 3000 鐐?float 娉㈠舰
+static void handle_sample_waveform(struct mg_connection* c, int id) {
+    if (!g_test_waves) {
+        mg_http_reply(c, 503, "Content-Type: application/json\r\n",
+            "{\"error\":\"waveforms not loaded\"}\n");
+        return;
+    }
+    if (id < 0 || id >= g_n_test) {
+        mg_http_reply(c, 404, "Content-Type: application/json\r\n",
+            "{\"error\":\"sample id out of range\"}\n");
+        return;
+    }
+
+    float* wave = &g_test_waves[(size_t)id * g_wave_points];
+
+    // 闄嶉噰鏍疯娴忚鍣ㄧ敾寰楀揩涓€鐐癸細鍙栨瘡 3 涓偣鐨勭 1 涓?鈫?1000 鐐?
+    const int DOWN = 3;
+    int out_points = g_wave_points / DOWN;
+
+    json arr = json::array();
+    for (int i = 0; i < out_points; i++) {
+        arr.push_back((double)wave[i * DOWN]);
+    }
+
+    const char* class_names[4] = { "N", "A", "O", "~" };
+    json response = {
+        {"id", id},
+        {"true_label", g_test_labels[id]},
+        {"true_class", class_names[g_test_labels[id]]},
+        {"sample_rate", 100},   // 闄嶉噰鏍峰悗鏄?100 Hz
+        {"duration_s", 10},
+        {"waveform", arr}
+    };
+    std::string body = response.dump();
+    mg_http_reply(c, 200, "Content-Type: application/json\r\n", "%s\n", body.c_str());
+}
+
+// GET /api/samples/{id}/predict  -> 鐩存帴瀵规寚瀹?sample 鎺ㄧ悊锛堢敤瀹冪殑 features锛?
+static void handle_sample_predict(struct mg_connection* c, int id) {
+    if (!g_test_features || !g_model_ready) {
+        mg_http_reply(c, 503, "Content-Type: application/json\r\n",
+            "{\"error\":\"model or data not ready\"}\n");
+        return;
+    }
+    if (id < 0 || id >= g_n_test) {
+        mg_http_reply(c, 404, "Content-Type: application/json\r\n",
+            "{\"error\":\"sample id out of range\"}\n");
+        return;
+    }
+
+    double* X = &g_test_features[(size_t)id * HTTP_SEQ_LEN * HTTP_N_FEATURES];
+    double probs[HTTP_N_CLASSES];
+    auto t0 = std::chrono::high_resolution_clock::now();
+    ecall_cfc_mc_predict_batch(global_eid, X, probs, 1,
+        HTTP_SEQ_LEN, HTTP_N_FEATURES,
+        HTTP_SEQ_LEN * HTTP_N_FEATURES,
+        HTTP_N_CLASSES);
+    auto t1 = std::chrono::high_resolution_clock::now();
+    double latency_us = std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count() / 1000.0;
+
+    int best = 0;
+    double best_p = probs[0];
+    for (int c2 = 1; c2 < HTTP_N_CLASSES; c2++) {
+        if (probs[c2] > best_p) { best_p = probs[c2]; best = c2; }
+    }
+    const char* class_names[4] = { "N", "A", "O", "~" };
+
+    json response = {
+        {"id", id},
+        {"prediction", class_names[best]},
+        {"class_index", best},
+        {"true_label", g_test_labels[id]},
+        {"true_class", class_names[g_test_labels[id]]},
+        {"correct", best == g_test_labels[id]},
+        {"probabilities", {
+            {"N", probs[0]},
+            {"A", probs[1]},
+            {"O", probs[2]},
+            {"~", probs[3]}
+        }},
+        {"confidence", best_p},
+        {"latency_us", latency_us},
+        {"model", "CfC-mc"}
+    };
+    std::string body = response.dump();
+    mg_http_reply(c, 200, "Content-Type: application/json\r\n", "%s\n", body.c_str());
+}
+
+
+
+
 static void run_http_test_server() {
-    // 先训练模型
+    // 鍏堣缁冩ā鍨?
     if (!train_model_for_inference()) {
         printf("[HTTP] Cannot start server without a trained model.\n");
         return;
+    }
+
+    // 鍔犺浇娴嬭瘯鏁版嵁锛坒eatures + waveforms锛変緵 web UI 浣跨敤
+    if (!load_test_data_for_ui()) {
+        printf("[HTTP] Warning: test data not loaded, /api/samples will be unavailable.\n");
     }
 
     struct mg_mgr mgr;
@@ -1337,7 +1611,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
 
     // ============================================================
-// 闂傚倸鍊搁崐椋庢閿熺姴纾婚柛鏇ㄥ瀬閸ヮ剙绠ユい鏃傛嚀娴滅偓鎱ㄥΟ绋垮姎濠碘€虫健閺岀喖鎳犻鈧。濂告煙瀹勭増鍤囬柟顔藉劤閻ｆ繈鍩€椤掑嫷鏁囧┑鍌氭啞閻撶喖鏌ｉ幇顒夊殶闁宠棄顦甸弻锝夘敆閸屾艾浠橀梺宕囩帛閹瑰洭鐛€ｎ亶鐔嗘繝闈涙鐠愶繝鏌嶈閸撱劎绱為崱娑樺偍闁诡垼鐏?
+// 闂傚倸鍊搁崐鎼佸磹妞嬪孩顐介柨鐔哄Т绾惧鏌涢弴銊ョ€柛銉墮缁犮儲銇勯弮鍌涘殌濞存粎鍋撻幈銊ノ熺粙鍨婵犵鈧櫕鍋ラ柡宀€鍠栭幊鐘活敆閳ь剟銆傛總鍛婄厵鐎瑰嫮澧楅崵鍥煙椤旇棄鍔ら柣锝嗙箞閸┾偓妞ゆ帒瀚烽弫鍥р攽閸屾碍鍟為柣鎾跺枛閺岋綁骞囬澶婃闂佸疇妫勯ˇ鐢稿蓟閿濆鏁嗛柛灞捐壘娴犳﹢姊哄畷鍥╁笡闁圭懓娲悰顔锯偓锝庝憾閻斿棙绻濋棃娑欘棡閻犳劧绻濋弻宥堫檨闁告挶鍔庣槐鐐哄幢濞戞ê鍋嶉梺璇″灱閻?
 // ============================================================
     int test_mask = 0;
     printf("============================================\n");
@@ -1366,11 +1640,11 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
     char input[32];
     if (fgets(input, sizeof(input), stdin) == NULL) {
-        test_mask = 0xFF;  // 濠电姵顔栭崰妤冩暜濡ゅ啰鐭欓柟鐑樸仜閳ь剨绠撳畷濂稿Ψ椤旇姤娅嶅┑鐘垫暩婵敻鎳濋崜褏鐭嗛柛宀€鍋為悡蹇撯攽閻愯尙浠㈠┑鈥虫健閺?
+        test_mask = 0xFF;  // 婵犵數濮甸鏍窗濡ゅ啯鏆滄俊銈呭暟閻瑩鏌熼悜妯镐粶闁逞屽墾缁犳挸鐣锋總绋课ㄦい鏃囧Г濞呭秴鈹戦悩鍨毄濠殿喚鏁婚幊婵嬪礈瑜忛惌鍡涙煕瀹€鈧崑鐐烘偂韫囨挴鏀介柣鎰皺娴犮垹鈹戦垾铏仴闁?
     }
     else {
         if (strchr(input, '0')) {
-            test_mask = 0xFF;  // 闂傚倸鍊烽懗鍫曗€﹂崼銏″床闁割偁鍎辩粈澶愮叓閸ャ劍绀堥柣?
+            test_mask = 0xFF;  // 闂傚倸鍊搁崐鐑芥嚄閸洍鈧箓宕奸姀鈥冲簥闂佸壊鍋侀崕杈╃矆婢舵劗鍙撻柛銉ｅ妽缁€鍫ユ煟?
         }
         else {
             if (strchr(input, '1')) test_mask |= 0x01;
@@ -1399,7 +1673,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
 
 
-    // 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟伴惌娆撴煙鐎电啸缁?Enclave
+    // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯浼存儗濞嗘挻鐓欓悗鐢殿焾鍟哥紒?Enclave
     ret = sgx_create_enclave(ENCLAVE_FILE, SGX_DEBUG_FLAG,
         &token, &updated, &global_eid, NULL);
     if (ret != SGX_SUCCESS) {
@@ -1408,7 +1682,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
     }
     printf("Enclave created successfully.\n");
 
-    // 闂傚倸鍊风粈渚€骞夐垾鎰佹綎缂備焦蓱閸欏繘鏌熼锝囦汗鐟滅増甯掗悙濠冦亜閹哄棗浜鹃梺鍝勵儎缁舵岸寮婚敐鍛傛棃鍩€椤掑嫭鍋嬮柛鈩冪懅閻?
+    // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鍨鹃幇浣圭稁缂傚倷鐒﹁摫闁告瑥绻橀弻鐔碱敍閿濆洣姹楅悷婊呭鐢帡鎮欐繝鍐︿簻闁瑰搫妫楁禍楣冩⒑閸濆嫷鍎庣紒鑸靛哺瀵鏁愰崨鍌涙閸┾偓妞ゆ帒瀚崑瀣煕閳╁啰鎳呴柣?
     static double X[MAX_SAMPLES * N_FEATURES];
     static int    y[MAX_SAMPLES];
     int n_samples = 0;
@@ -1420,28 +1694,28 @@ int SGX_CDECL main(int argc, char* argv[]) {
     }
     printf("Loaded %d samples.\n", n_samples);
 
-    // 闂傚倸鍊烽懗鍫曞箠閹剧粯鍊舵慨妯挎硾缁犳澘顪冪€ｎ亜顒㈤悗姘煼閺屻劑鎮㈤崫鍕戙垽鏌＄€ｂ晝绐旈柡宀嬬到铻栭柍褜鍓熼幃褔宕卞▎鎴犵劸?
+    // 闂傚倸鍊搁崐鐑芥嚄閸洖绠犻柟鍓х帛閸婅埖鎱ㄥΟ鎸庣【缂佺姵婢橀—鍐偓锝庝簻椤掋垽鎮楀顒夌吋闁哄被鍔戦幃銏ゅ传閸曟垯鍨介弻锛勨偓锝傛櫇缁愭棃鏌″畝瀣埌閾绘牠鏌嶈閸撶喖骞冭瀹曞崬鈻庨幋鐘靛姼?
     srand(42);
     for (int i = n_samples - 1; i > 0; i--) {
         int j = rand() % (i + 1);
-        // 濠电姷鏁搁崑娑㈡偤閵娾晛鍚归幖娣妼绾惧綊鏌″畵顔兼噺濞?X[i] 闂?X[j]
+        // 婵犵數濮烽弫鎼佸磻濞戙垺鍋ら柕濞炬櫅閸氬綊骞栧ǎ顒€濡肩痪鎯х秺閺屸€崇暤椤斿吋鍣烘繛?X[i] 闂?X[j]
         for (int k = 0; k < N_FEATURES; k++) {
             double tmp = X[i * N_FEATURES + k];
             X[i * N_FEATURES + k] = X[j * N_FEATURES + k];
             X[j * N_FEATURES + k] = tmp;
         }
-        // 濠电姷鏁搁崑娑㈡偤閵娾晛鍚归幖娣妼绾惧綊鏌″畵顔兼噺濞?y[i] 闂?y[j]
+        // 婵犵數濮烽弫鎼佸磻濞戙垺鍋ら柕濞炬櫅閸氬綊骞栧ǎ顒€濡肩痪鎯х秺閺屸€崇暤椤斿吋鍣烘繛?y[i] 闂?y[j]
         int tmp_y = y[i];
         y[i] = y[j];
         y[j] = tmp_y;
     }
-// 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟弳婊堟煙閻戞﹩娈旈柛銊ュ€块獮鏍ㄦ綇閸撗吷戞繝娈垮灠閸氬濡甸崟顖氱閻犺櫣娲呴妷鈺傜厽妞ゆ挾鍎戦煬顒佹叏?婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁稿骸锕ラ妵鍕冀椤愵澀娌梺?(80/20)
+// 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯顖炲汲濠婂牊鐓欓柣鎴烇供濞堟棃鏌涢妸銉モ偓鍧楃嵁閺嶃劍缍囬柛鎾楀惙鎴炵節濞堝灝鐏犻柛姘儔婵＄敻宕熼姘鳖啋闁荤姾娅ｅú鍛村Ψ閳哄倻鍘藉銈嗘尵閸庢垿鐓浣瑰弿?濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺绋块閿曘儵濡甸崟顖氬唨妞ゆ劦婢€濞岊亪姊?(80/20)
     int n_train = (int)(n_samples * 0.8);
     int n_test = n_samples - n_train;
     handle_missing(X, n_samples, N_FEATURES);
     normalize(X, n_samples, N_FEATURES, n_train);
 
-    // 闂傚倸鍊风粈渚€骞栭銈囩煋闁哄鍤氬ú顏勎у璺猴躬濡嘲顪冮妶鍡欏⒈闁稿绋撶划鍫濈暆閸曨剛鍘搁悗骞垮劚濞诧箓寮抽埡鍐＜闁逞屽墴瀹曠喖顢涘☉姘箞婵犵數鍋涘Λ娆戞箒缂備降鍔嬬划娆撳蓟閳╁啯濯撮梻鍫熺▓閸嬫挸螖閸涱厾顔嗛柣搴秵閸ｎ噣寮崶顒佺厽婵☆垰鍚嬮弳鈺呮煟閹绢垰浜鹃梻鍌氬€搁崐鎼佸磹缁嬭娑樜旈埀顒冪亱濠电偞鍨堕懝楣冨垂濠靛鐓ｉ煫鍥ㄥ嚬濞兼劕鈹戦姘ュ仮闁哄苯绉归幐濠冨緞鐎ｎ亝顏ょ紓鍌欒閸?
+    // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢妶鍥╃厠闂佸搫顦伴崵姘洪鍕幯冾熆鐠虹尨韬俊顐㈠槻椤啴濡堕崱娆忊拡闂佺顑嗙粙鎾跺垝閸繄鏆嗛柛鏇ㄥ墰閸樻悂鎮楅獮鍨姎婵炶绠撳鎶藉煛閸愵亞锛滈梺閫炲苯澧寸€规洜鍠栭、娑樷槈濮橆剙绠炲┑鐘垫暩閸嬫稑螞濞嗘垶绠掔紓鍌欓檷閸斿鍒掑▎鎾宠摕闁斥晛鍟刊鎾⒒閸喓鈻撻柛瀣尭铻栭柛娑卞幘椤斿棝鏌ｆ惔顖滅У闁革綆鍣ｅ顐﹀炊椤掍胶鍘藉┑鈽嗗灠閸氬寮抽埡鍛厽闁圭虎鍨版禍楣冩⒒閸屾艾鈧悂宕愰幖浣哥９缂佸顕冲☉妯滄棃鍩€椤掑啰浜辨繝鐢靛仦閸ㄥ爼鎳濇ィ鍐ㄥ瀭婵犻潧顑嗛悡锝夌叓閸ャ劌鍤繛鍏煎姇閳规垿顢涘銉ヤ划闂佸搫鑻粔褰掑箰婵犲啫绶為悗锝庝簼椤忋倗绱撻崒娆掝唹闁?
     normalize(X, n_samples, N_FEATURES, n_train);
 
     
@@ -1458,7 +1732,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("\n===== Running %d iterations =====\n", RUNS);
 
         for (int r = 0; r < RUNS; r++) {
-            // ========== SGX 闂傚倸鍊烽懗鍓佸垝椤栫偑鈧啴宕ㄧ€涙ê浜辨繝鐢靛Т閸嬪﹪鎳?==========
+            // ========== SGX 闂傚倸鍊搁崐鐑芥嚄閸撲礁鍨濇い鏍亼閳ь剙鍟村畷銊р偓娑櫭禍杈ㄧ節閻㈤潧孝闁稿锕幊?==========
             auto sgx_start = std::chrono::high_resolution_clock::now();
             ecall_train(global_eid, X, y, n_train, N_FEATURES, n_train * N_FEATURES, 0.01, 3000);
             auto sgx_end = std::chrono::high_resolution_clock::now();
@@ -1470,7 +1744,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 n_test, N_FEATURES, n_test * N_FEATURES);
             sgx_accs[r] = sgx_acc;
 
-            // ========== Baseline 闂傚倸鍊烽懗鍓佸垝椤栫偑鈧啴宕ㄧ€涙ê浜辨繝鐢靛Т閸嬪﹪鎳?==========
+            // ========== Baseline 闂傚倸鍊搁崐鐑芥嚄閸撲礁鍨濇い鏍亼閳ь剙鍟村畷銊р偓娑櫭禍杈ㄧ節閻㈤潧孝闁稿锕幊?==========
             double bs_weights[N_FEATURES];
             double bs_bias = 0.0;
 
@@ -1487,7 +1761,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 r + 1, sgx_times[r], sgx_accs[r] * 100, bs_times[r], bs_accs[r] * 100);
         }
 
-        // ========== 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁稿鏅涢埞鎴︽偐閾忣偆娈ら悗瑙勬尫缁舵岸寮诲☉銏犵疀妞ゆ巻鍋撶紒鐙欏懐纾界€广儱鎳忛ˉ銏ゆ煛?==========
+        // ========== 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂佺顑傞弲娑㈠煘閹达附鍋愰柧蹇ｅ亞濞堛倝鎮楃憴鍕矮缂佽埖宀稿璇测槈閵忕姷鐤€濡炪倖宸婚崑鎾剁磼閻欐瑥鎳愮壕鐣屸偓骞垮劚閹冲繘藟閵忋倖鐓?==========
         double sgx_time_avg = 0, sgx_acc_avg = 0;
         double bs_time_avg = 0, bs_acc_avg = 0;
         for (int r = 0; r < RUNS; r++) {
@@ -1501,7 +1775,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         bs_time_avg /= RUNS;
         bs_acc_avg /= RUNS;
 
-        // ========== 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁稿鏅涢埞鎴︽偐鐎圭姴顥濋梺鍛婂姀閸嬫捇姊绘担瑙勫仩闁稿孩绮撳畷姗€鍩￠崘銊唹闂?==========
+        // ========== 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂佺顑傞弲娑㈠煘閹达附鍋愰悗鍦Т椤ユ繈姊洪崨濠傚闁稿鎹囧缁樻媴鐟欏嫬浠╅梺绋垮缁挸鐣峰鈧崺锟犲礃閵婎煈鍞归梻?==========
         double sgx_time_std = 0, bs_time_std = 0;
         for (int r = 0; r < RUNS; r++) {
             sgx_time_std += (sgx_times[r] - sgx_time_avg) * (sgx_times[r] - sgx_time_avg);
@@ -1510,7 +1784,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         sgx_time_std = sqrt(sgx_time_std / RUNS);
         bs_time_std = sqrt(bs_time_std / RUNS);
 
-        // ========== 闂傚倷绀侀幖顐λ囬鐐村亱濠电姴娲ょ粻浼存煙闂傚顦﹂柛姘愁潐閵囧嫰骞樼捄鐩掋儳鐥幆褋鍋㈤柡宀嬬秮瀵噣鍩€椤掆偓椤啴宕稿Δ鈧憴锕傛煃瑜滈崜娑氭閹捐纾兼繛鍡樺灥婵′粙姊洪崷顓х劸妞ゎ厾鍏橀獮?==========
+        // ========== 闂傚倸鍊风粈渚€骞栭位鍥敍閻愭潙浜辨繝鐢靛Т濞层倗绮绘导瀛樼厵闂傚倸顕ˇ锕傛煕濮樻剚娼愰柕鍥у楠炴鎹勯惄鎺嬪劤閻ヮ亪骞嗚閸嬨垽鏌″畝瀣М鐎殿噮鍣ｉ崺鈧い鎺嗗亾妞ゎ亜鍟村畷绋课旈埀顒傛喆閿曞倹鐓冪憸婊堝礈濞戞碍顫曢柟鎹愵嚙绾惧吋绻涢崱妯虹仴濠碘€茬矙濮婃椽宕烽褏鍔稿銈庡幘閸忔﹢鐛?==========
         printf("\n===== Statistics (%d runs) =====\n", RUNS);
         printf("SGX:      %.1f 闂?%.1f ms | Accuracy: %.2f%%\n",
             sgx_time_avg, sgx_time_std, sgx_acc_avg * 100);
@@ -1523,7 +1797,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
 
 
-        // 闂傚倸鍊风粈渚€宕ョ€ｎ喖纾块柟鎯版鎼村﹪鏌ら懝鎵牚濞存粌缍婇弻娑㈠Ψ椤斿彞绮堕梺缁樻⒒閸樠囨倶瀹曞洠鍋撶憴鍕婵炶尙濞€瀹曟垿骞樼紒妯衡偓濠氭煢濡警妲洪柣鎾村灴濮婅櫣绮欓幐搴㈡嫳缂備礁顑嗙敮鎺楀煝?
+        // 闂傚倸鍊搁崐椋庣矆娓氣偓瀹曘儳鈧綆鍠栫壕鍧楁煙閹増顥夐幖鏉戯躬閺屻倝鎳濋幍顔肩墯婵炲瓨绮岀紞濠囧蓟濞戙垹唯妞ゆ柨褰炵划鍫曟⒑缂佹ɑ鈷掗柛妯犲洦鍊剁€规洖娲犻崑鎾舵喆閸曨剛顦ュ┑鐐跺皺婵炩偓鐎规洘鍨块獮妯肩磼濡　鍋撴繝姘參婵☆垯璀﹀Σ娲煟閹炬潙鐏存慨濠呮缁瑩骞愭惔銏″缂傚倷绀侀鍡欐暜閹烘鐓?
         double weights[N_FEATURES];
         double bias = 0.0;
         ecall_get_weights(global_eid, weights, N_FEATURES, &bias);
@@ -1532,10 +1806,10 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("\nBias: %.4f\n", bias);
     }
     // ============================================================
-// Random Forest 闂傚倸鍊峰ù鍥敋閺嶎厼纾块柟闂寸楠炪垺淇婇妶鍌氫壕濡ょ姷鍋涢鍛村煘閹达附鍊烽悗娑欘焽缁嬪洤顪冮妶鍡楃仴闁绘鎹囬獮?
+// Random Forest 闂傚倸鍊搁崐宄懊归崶顒夋晪闁哄稁鍘肩壕鍧楁煙闂傚顦︽鐐灪娣囧﹪濡堕崒姘婵°倗濮烽崑娑㈩敄閸涙潙鐓橀柟杈鹃檮閸婄兘鎮楀☉娆樼劷缂佸娲ら—鍐Χ閸℃浠撮梺缁橆殕閹瑰洭鐛?
 // ============================================================
     // ============================================================
-// Random Forest 闂傚倸鍊峰ù鍥敋閺嶎厼纾块柟闂寸楠炪垺淇婇妶鍌氫壕濡ょ姷鍋涢鍛村煘閹达附鍊烽悗娑欘焽缁嬪洤顪冮妶鍡楃仴闁绘鎹囬獮鍡樼瑹閳ь剟銆佸☉銏″€烽悗娑櫳戦悵顐︽⒒娓氣偓濞肩粯淇婇崶褏鏆ら柟?+ Baseline 闂傚倷娴囬褏鑺遍懖鈺佺筏濠电姵鐔紞鏍ь熆閼搁潧濮堥柛搴★攻閵囧嫰寮村Δ鈧禍楣冩⒑?
+// Random Forest 闂傚倸鍊搁崐宄懊归崶顒夋晪闁哄稁鍘肩壕鍧楁煙闂傚顦︽鐐灪娣囧﹪濡堕崒姘婵°倗濮烽崑娑㈩敄閸涙潙鐓橀柟杈鹃檮閸婄兘鎮楀☉娆樼劷缂佸娲ら—鍐Χ閸℃浠撮梺缁橆殕閹瑰洭鐛崱妯肩懝闁逞屽墴閵嗕礁鈽夐姀鈥斥偓鐑芥倵濞戞鎴︽偟椤愶附鈷掑〒姘ｅ亾婵炶偐绮穱濠囧炊瑜忛弳銈夋煙?+ Baseline 闂傚倸鍊峰ù鍥敋瑜忛懞閬嶆嚃閳轰胶绛忔繝鐢靛У閻旑剛绱為弽褜鐔嗛柤鎼佹涧婵牓鏌涙惔鈽呮敾闁靛洤瀚板鏉懳旈埀顒佺妤ｅ啯鈷?
 // ============================================================
     if (test_mask & 0x02) {
         printf("\n\n############ Random Forest Experiment ############\n");
@@ -1547,7 +1821,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         double rf_bl_times[RUNS], rf_bl_accs[RUNS];
 
         for (int r = 0; r < RUNS; r++) {
-            // SGX 闂傚倸鍊烽懗鍓佸垝椤栫偑鈧啴宕ㄧ€涙ê浜辨繝鐢靛Т閸嬪﹪鎳?
+            // SGX 闂傚倸鍊搁崐鐑芥嚄閸撲礁鍨濇い鏍亼閳ь剙鍟村畷銊р偓娑櫭禍杈ㄧ節閻㈤潧孝闁稿锕幊?
             auto rf_sgx_start = std::chrono::high_resolution_clock::now();
             ecall_rf_train(global_eid, X, y, n_train, N_FEATURES, n_train * N_FEATURES,
                 N_TREES, MAX_DEPTH);
@@ -1560,7 +1834,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 n_test, N_FEATURES, n_test * N_FEATURES);
             rf_sgx_accs[r] = rf_sgx_acc;
 
-            // Baseline 闂傚倸鍊烽懗鍓佸垝椤栫偑鈧啴宕ㄧ€涙ê浜辨繝鐢靛Т閸嬪﹪鎳?
+            // Baseline 闂傚倸鍊搁崐鐑芥嚄閸撲礁鍨濇い鏍亼閳ь剙鍟村畷銊р偓娑櫭禍杈ㄧ節閻㈤潧孝闁稿锕幊?
             auto rf_bl_start = std::chrono::high_resolution_clock::now();
             baseline_rf_train(X, y, n_train, N_FEATURES, N_TREES, MAX_DEPTH);
             auto rf_bl_end = std::chrono::high_resolution_clock::now();
@@ -1575,7 +1849,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 rf_bl_times[r], rf_bl_accs[r] * 100);
         }
 
-        // 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁稿鏅涢埞鎴︽偐閾忣偆娈ら悗瑙勬尫缁舵岸寮诲☉銏犵疀妞ゆ巻鍋撶紒鐙欏懐纾界€广儱鎳忛ˉ銏ゆ煛鐏炲墽鈯曠紒缁樼箞瀹曠喖顢曢～顓犲笡闂傚倷鑳堕、濠傘€掕ぐ鎺戠闁告劕妯婇崵鏇灻归悩宸剰闁绘劕锕﹂幉绋款吋閸涱亝鐎哄┑鐐叉閸ㄧ喖宕?
+        // 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂佺顑傞弲娑㈠煘閹达附鍋愰柧蹇ｅ亞濞堛倝鎮楃憴鍕矮缂佽埖宀稿璇测槈閵忕姷鐤€濡炪倖宸婚崑鎾剁磼閻欐瑥鎳愮壕鐣屸偓骞垮劚閹冲繘藟閵忋倖鐓涢悘鐐插⒔閳洜绱掔紒妯肩疄鐎规洜鍠栭、鏇綖椤撶姴绗￠梻鍌氬€烽懗鍫曘€佹繝鍌樷偓鎺曘亹閹烘垹顢呴梺鍛婂姇濡﹪宕甸弴鐏诲綊鎮╁顔煎壈闂佺粯鍔曢敃锕傚箟缁嬫鍚嬮柛娑变簼閻庡搫鈹戦悙鍙夘棡闁搞劎鍠栧畷?
         double rf_sgx_time_avg = 0, rf_sgx_acc_avg = 0;
         double rf_bl_time_avg = 0, rf_bl_acc_avg = 0;
         for (int r = 0; r < RUNS; r++) {
@@ -1607,7 +1881,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("RF Speed Ratio (SGX/Baseline): %.2fx\n",
             rf_sgx_time_avg / rf_bl_time_avg);
         printf("Trees: %d, Max Depth: %d\n", N_TREES, MAX_DEPTH);
-        // RF 闂傚倷娴囧畷鍨叏閹绢噮鏁勯柛娑欐綑閻ゎ噣鏌熼幆鏉啃撻柛搴★攻閵囧嫰寮介妸褋鈧帡鏌嶉悷鎵ч柡灞界Ч閸┾剝鎷呴崨濠冾吙缂?
+        // RF 闂傚倸鍊峰ù鍥х暦閸偅鍙忛柟缁㈠櫘閺佸嫰鏌涘☉娆愮稇闁汇値鍣ｉ弻鐔煎箚閺夊晝鎾绘煕鎼粹槄鏀婚柕鍥у瀵粙濡歌閳ь剚甯￠弻宥夋偡閹殿啩褔鏌＄仦鐣屝ч柛鈹惧墲閹峰懘宕ㄦ繝鍐惧悪缂?
         int dbg_n_trees, dbg_tree0_nodes, dbg_tree0_root_feat;
         int dbg_leaf_0, dbg_leaf_1;
         ecall_rf_debug(global_eid, &dbg_n_trees, &dbg_tree0_nodes,
@@ -1620,23 +1894,23 @@ int SGX_CDECL main(int argc, char* argv[]) {
     }
 
     // ============================================================
-// RF 闂傚倸鍊风粈渚€骞夐敓鐘冲仭闁靛鏅涚壕鍦喐閻楀牆绗掓慨瑙勭叀閺岋綁寮崒姘粯缂備胶濮伴崕鏌ュΦ閸曨垰绠涢柛鎾茬閸╁本绻涚€电甯堕梺甯秮楠炲啫螖閸涱厽宓嶅銈嗘尵閸嬫ê危閹扮増鈷戠紓浣诡焽閳洟鏌ｉ悢鍙夋珚鐎殿噮鍋勯鍏煎緞婵犲洤鏁归梻渚€娼х换鍡涘礈濠靛棌鏋嶉柕蹇嬪€栭埛?CSV 濠电姷鏁搁崑鐐哄箰閼姐倕鏋堢€广儱娲ㄩ惌娆撴煛瀹ュ骸寮鹃柡浣革躬閺岀喐娼忛崜褏鏆犲┑鈽嗗亝閿曘垽寮诲☉銏犖ㄩ柕蹇婂墲閻濇洟姊洪崫鍕棛闁告濞婂璇测槈閵忕姈銊╂煥閺冨洦顥夐柣婵愪簽缁?
+// RF 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画闂侀潧顦弲娑氬閸︻厽鍠愰柣妤€鐗嗙粭鎺撴叏鐟欏嫮鍙€闁哄矉缍佸顕€宕掑顑跨帛缂傚倷鑳舵慨浼村磿閺屻儱桅闁告洦鍨扮粻娑㈡煕閹捐尙顦﹂柛鈺佹湰缁绘稓鈧數顭堢敮鍫曟⒑鐢喚绉鐐插暙铻栭柛娑卞幗瀹撳秴顪冮妶鍡樺暗闁稿锚鍗遍柟鎵閳锋垹绱撴担璇＄劷闁愁垱娲熼弻锝夋偄閸欏鐝氶悗娈垮櫘閸嬪嫰顢橀崗鐓庣窞濠电姴娲ら弫褰掓⒒娓氣偓濞佳呮崲閸℃稑绀堟繝闈涙閺嬪秹鏌曡箛瀣偓鏍煕?CSV 婵犵數濮烽弫鎼佸磻閻愬搫绠伴柤濮愬€曢弸鍫⑩偓骞垮劚濞层劑鎯屽▎鎾寸厸鐎广儱楠稿楣冩煛娴ｉ潻韬柡宀€鍠愬蹇涘礈瑜忛弳鐘测攽閳藉棗浜濋柨鏇樺灲瀵鈽夐姀鐘栥劑鏌曡箛濠傚⒉闁绘繃娲熷娲传閸曨剦妫涢梺鍛婎殕婵炲﹤顕ｇ拠娴嬫闁靛繒濮堥妸鈺傜叆闁哄啫娲﹂ˉ澶愭煟濠垫劒绨界紒?
 // ============================================================
     if (test_mask & 0x04) {
         printf("\n\n############ RF Parameter Sweep ############\n");
 
         const int PARAM_RUNS = 5;
 
-        // 闂傚倷娴囬褎顨ョ粙鍖¤€块梺顒€绉寸壕濠氭煏閸繍妲归柛瀣戠换娑㈠幢濡闉嶉梺缁樻尨閸嬫捇鏌ｆ惔锛勭暛闁稿骸宕叅闁靛ň鏅涢崙鐘绘煕瀹€鈧崑鐐烘偂?n_trees, max_depth)
+        // 闂傚倸鍊峰ù鍥敋瑜庨〃銉х矙閸柭も偓鍧楁⒑椤掆偓缁夊澹曟繝姘厪闁割偅绻嶅Σ褰掓煕鐎ｎ倖鎴犳崲濞戙垹骞㈡俊顖濐嚙闂夊秹姊虹紒妯诲皑闁稿鎹囬弻锝嗘償閿涘嫮鏆涢梺绋块瀹曨剛鍙呴梺闈浥堥弲娑㈠礄閻樼粯鐓曠€光偓閳ь剟宕戦悙鐑樺亗?n_trees, max_depth)
         int sweep_configs[][2] = {
-            // 闂傚倸鍊烽悞锕傚箖閸洖纾块梺顒€绉寸粻瑙勩亜閹板爼妾柛瀣ф櫊閺岀喖顢涢敐鍥︾矒闁瑰吋鐣崝宀€娑甸埀顒勬⒑缂佹ê濮囨俊顖氾躬瀹?5闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸ゆ劖銇勯弽銊х細濞存粎鎳撻…鍧楁嚋闂堟稑顫岀紓浣插亾鐎光偓閸曨剛鍘搁悗骞垮劚閸燁偅淇婇崸妤佺厱闁冲搫鍊告慨宥夋煛?
+            // 闂傚倸鍊搁崐鐑芥倿閿曞倸绠栭柛顐ｆ礀绾惧潡姊洪鈧粔瀵哥不鐟欏嫨浜滈柟鏉跨埣濡绢噣鏌涚€Ｑ勬珚闁哄瞼鍠栭、娑㈡晲閸ワ妇鐭掗梺鐟板悑閻ｎ亪宕濆畝鈧☉鐢稿焵椤掑嫭鈷戠紓浣姑慨鍥ㄤ繆椤栨熬韬€?5闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁搞倖鍔栭妵鍕冀閵娧呯窗婵炲瓨绮庨幊鎾烩€﹂崸妤佸殝闂傚牊绋戦～宀€绱撴担鎻掍壕閻庡厜鍋撻柛鏇ㄥ墰閸樻悂鎮楅獮鍨姎闁哥噥鍋呮穱濠囧锤濡や胶鍘遍梺鍐叉惈閸婂憡鎱ㄥ澶嬬厸?
             {5, 5}, {10, 5}, {20, 5}, {30, 5}, {50, 5},
-            // 闂傚倸鍊烽悞锕傚箖閸洖纾块梺顒€绉寸粻瑙勩亜閹板爼妾柛瀣ф櫅铻栭柨婵嗘噹閺嗘瑩鏌涢幇銊ヤ壕闂傚倷鑳堕幊鎾活敋椤撱垹纾婚柣鎰ゴ閺?10闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸ゆ劖銇勯弽銊х細濞存粎鎳撻…鍧楁嚋闂堟稑顫岀紓浣插亾鐎光偓閸曨剛鍘搁悗骞垮劚閸燁偅淇婄捄銊х＜闁绘ê鍟垮ù顔筋殽?
+            // 闂傚倸鍊搁崐鐑芥倿閿曞倸绠栭柛顐ｆ礀绾惧潡姊洪鈧粔瀵哥不鐟欏嫨浜滈柟鏉跨埣濡绢噣鏌涚€Ｑ勬珔閾绘牠鏌ㄥ┑鍡樺櫣闁哄棙鐟╅弻娑㈠箛閵娿儰澹曢梻鍌氬€烽懗鍫曞箠閹炬椿鏁嬫い鎾卞灩绾惧鏌ｉ幇顓犮偞闁?10闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁搞倖鍔栭妵鍕冀閵娧呯窗婵炲瓨绮庨幊鎾烩€﹂崸妤佸殝闂傚牊绋戦～宀€绱撴担鎻掍壕閻庡厜鍋撻柛鏇ㄥ墰閸樻悂鎮楅獮鍨姎闁哥噥鍋呮穱濠勬崉閵娧咃紲闂佺粯锚閸熷灝霉椤旂瓔娈?
             {10, 3}, {10, 5}, {10, 7}, {10, 10}, {10, 15}
         };
         int n_configs = sizeof(sweep_configs) / sizeof(sweep_configs[0]);
 
-        // 闂傚倸鍊烽懗鍫曞箠閹剧粯鍊舵慨妯挎硾缁犱即鏌涘┑鍕姕妞?CSV 闂傚倸鍊风粈渚€骞栭锕€纾圭紒瀣紩濞差亝鏅查柛娑变簼閻?
+        // 闂傚倸鍊搁崐鐑芥嚄閸洖绠犻柟鍓х帛閸婅埖鎱ㄥΟ鎸庣【缂佺姳鍗抽弻娑樷攽閸曨偄濮曞?CSV 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢敃鈧壕鍦磼鐎ｎ偓绱╂繛宸簼閺呮煡鏌涘☉鍙樼凹闁?
         FILE* fp = fopen("rf_sweep_results.csv", "w");
         if (fp) {
             fprintf(fp, "n_trees,max_depth,sgx_time_avg,sgx_time_std,baseline_time_avg,baseline_time_std,overhead_pct,sgx_accuracy,baseline_accuracy\n");
@@ -1678,7 +1952,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                     n_test, N_FEATURES);
             }
 
-            // 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁稿鏅涢埞鎴︽偐鐎圭姴顥濋梻浣斤骏閸婃繈寮诲☉銏犖ㄩ柟瀛樻煥娴滈箖姊虹粙娆惧剱闁圭懓娲獮鍐焺閸愨晛鍔呴梺闈涚箳婵厽瀵奸崨瀛樷拻濞达絽鎲￠幆鍫㈢磼婢跺缍戦悡銈夋煏閸繍妲搁梻鍌ゅ灡閵囧嫰寮介妸銉ユ瘓闂?
+            // 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂佺顑傞弲娑㈠煘閹达附鍋愰悗鍦Т椤ユ繈姊绘担鏂ら獜闁稿﹥绻堝璇测槈閵忕姈銊╂煙鐎涙ɑ鐓ュù婊堢畺濮婅櫣绮欏▎鎯у壉闂佸湱鎳撳ú顓㈢嵁閸愵喖鐒洪柛鎰ㄦ櫅閸斿懘姊洪棃娑氱濠殿垼鍘界€靛ジ宕ㄧ€涙ǚ鎷绘繛杈剧到閹诧繝骞嗛崼銏㈢＜濠㈣泛顑嗙紞鎴︽偂閵堝鐓忛柛顐ｇ箥濡叉悂姊婚崒銈呯仭闁靛洤瀚板浠嬪Ω閵夈儲鐦撻梻?
             double sgx_avg = 0, bl_avg = 0;
             for (int r = 0; r < PARAM_RUNS; r++) {
                 sgx_avg += sgx_t[r];
@@ -1807,7 +2081,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             int ns = configs[c].n_samples;
             int nf = configs[c].n_features;
 
-            // 闂傚倸鍊烽悞锕傛儑瑜版帒鍨傚┑鐘宠壘缁愭鏌熼悧鍫熺凡闁搞劌鍊归幈銊ノ熼幐搴ｃ€愰柣鐔哥懕缁犳捇寮诲☉銏╂晝闁靛牆鎳忛悗濠氭⒑鐠囪尙绠版繛宸弮瀵鍩勯崘鈺侇€撻梺鍛婄箓鐎氱兘寮抽銏″€?
+            // 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒閸ㄥ倸鈹戦悩瀹犲缂佹劖顨婇弻鐔兼偋閸喓鍑￠梺鎼炲妼閸婂綊骞堥妸銉庣喖骞愭惔锝冣偓鎰版煟閻斿摜鎳曠紒鐘虫崌瀵鈽夐姀鈺傛櫇闂侀潧鐗嗛幊蹇涙倵婵犳碍鈷戦悹鍥皺缁犵増绻涘顔煎籍鐎殿喖顭烽崺鍕礃閳轰緡鈧捇姊洪崨濠勭畵閻庢氨鍏樺鎶筋敇閵忊€斥偓?
             double* X_synth = (double*)malloc((size_t)ns * nf * sizeof(double));
             int* y_synth = (int*)malloc((size_t)ns * sizeof(int));
             if (!X_synth || !y_synth) {
@@ -1825,7 +2099,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 y_synth[i] = (X_synth[(long long)i * nf] > 0) ? 1 : 0;
             }
 
-            // ===== LR 婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁?=====
+            // ===== LR 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺?=====
             int LR_ITERS = 200;
             auto lr_s1 = std::chrono::high_resolution_clock::now();
             sgx_status_t ret_lr = ecall_train(global_eid, X_synth, y_synth,
@@ -1848,7 +2122,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             if (fp_cx) fprintf(fp_cx, "%d,%d,LR,%.0f,%.0f,%.2f\n",
                 ns, nf, lr_sgx_t, lr_bl_t, lr_overhead);
 
-            // ===== MLP 婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁?=====
+            // ===== MLP 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺?=====
             int MLP_EPOCHS = 50;
             int N_HIDDEN_CX = 16;
             auto mlp_s1 = std::chrono::high_resolution_clock::now();
@@ -1945,12 +2219,12 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("\n\n############ Time-Series LNN vs MLP ############\n");
 
         const int TS_SAMPLES = 1000;
-        const int TS_LENGTH = 32;   // 闂傚倸鍊风粈渚€骞栭锕€鐤い鎰堕檮閸嬪鏌ｉ幘鍐差唫婵炴垯鍨圭粻浼村箹濞ｎ剙鐏╅柛鏂挎嚇濡懘顢曢姀鈥愁槱闂佺懓鎲￠幃鍌炲箖濡　鏋庨柟鍓цˉ閹峰姊洪柅鐐茶嫰婢у鈧娲栫紞濠囥€佸▎鎴濇瀳闁告鍋為弳顖炴⒒閸屾瑧鍔嶉悗绗涘懐鐭欓柟杈鹃檮閸嬪鏌涘☉鍗炵仯缂佲偓婵犲洦鐓涢柛鎰剁到娴滃墽绱?features闂?
+        const int TS_LENGTH = 32;   // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢敃鈧悿顔姐亜閹板爼妾柛瀣樀閺岋綁骞橀崘宸敨濠电偞鍨崹鍦不娴兼潙绠规繛锝庡墮閻忊晠鏌涢弬鎸庡殗婵☆偄鎳橀、鏇㈠閳ユ剚妲遍梻浣烘嚀閹诧繝骞冮崒鐐茬畺婵☆垵銆€閺嬪酣鏌熼崜褑藟闁瑰嘲顭峰娲焻閻愯尪瀚板褍顕埀顒冾潐濞叉牜绱炴繝鍥モ偓浣糕枎閹存繃鐎抽梺鍛婎殘閸嬬偤寮抽鐐粹拻闁稿本鐟ч崝宥夋倵缁楁稑鎳愰惌娆撴煙鏉堥箖妾柛瀣儔閺屾稑鈽夐崡鐐典化缂備讲鍋撳┑鐘叉处閻撴盯鏌涢幇鍓佸埌濞存粌澧界槐?features闂?
         const int TS_HIDDEN = 8;
         const int TS_STEPS = 4;
         const int TS_EPOCHS = 200;
 
-        // 闂傚倸鍊烽悞锕傛儑瑜版帒鍨傚┑鐘宠壘缁愭鏌熼悧鍫熺凡闁搞劌鍊归幈銊ノ熼幐搴ｃ€愮紓渚囧亜缁夊綊骞冪憴鍕╁亰闁圭瀵掓禒鈺冪磼閻愵剚绶茬紒澶婄秺瀵鍩勯崘鈺侇€撻梺鍛婄箓鐎氱兘寮抽銏″€?
+        // 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒閸ㄥ倸鈹戦悩瀹犲缂佹劖顨婇弻鐔兼偋閸喓鍑￠梺鎼炲妼閸婂綊骞堥妸銉庣喖骞愭惔锝冣偓鎰磽娓氬洤浜滅紒澶婄秺楠炲啰鎲撮崟鈺佷喊闂佸湱顭堢€垫帗绂掗埡鍐＜闁绘劦鍓氱欢鑼磼婢跺﹦绉虹€殿喖顭烽崺鍕礃閳轰緡鈧捇姊洪崨濠勭畵閻庢氨鍏樺鎶筋敇閵忊€斥偓?
         static double X_ts[1000 * 32];
         static int    y_ts[1000];
 
@@ -1979,7 +2253,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             y_ts[s] = label;
         }
 
-        // 闂傚倸鍊烽懗鍫曞箠閹剧粯鍊舵慨妯挎硾缁犳澘顪冪€ｎ亜顒㈤悗?
+        // 闂傚倸鍊搁崐鐑芥嚄閸洖绠犻柟鍓х帛閸婅埖鎱ㄥΟ鎸庣【缂佺姵婢橀—鍐偓锝庝簻椤掋垽鎮?
         for (int i = TS_SAMPLES - 1; i > 0; i--) {
             int j = rand() % (i + 1);
             for (int k = 0; k < TS_LENGTH; k++) {
@@ -1996,7 +2270,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("Generated %d time-series samples (length=%d)\n", TS_SAMPLES, TS_LENGTH);
         printf("Train: %d, Test: %d\n\n", ts_train, ts_test);
 
-        // ===== LNN 婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁?=====
+        // ===== LNN 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺?=====
         printf("--- LNN ---\n");
         double lnn_t_sgx[5], lnn_t_bl[5];
         double lnn_a_sgx = 0, lnn_a_bl = 0;
@@ -2029,7 +2303,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         for (int r = 0; r < 5; r++) { lnn_sgx_avg += lnn_t_sgx[r]; lnn_bl_avg += lnn_t_bl[r]; }
         lnn_sgx_avg /= 5; lnn_bl_avg /= 5;
 
-        // ===== MLP 婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁?=====
+        // ===== MLP 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺?=====
         printf("\n--- MLP ---\n");
         double mlp_t_sgx[5], mlp_t_bl[5];
         double mlp_a_sgx = 0, mlp_a_bl = 0;
@@ -2062,7 +2336,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         for (int r = 0; r < 5; r++) { mlp_sgx_avg += mlp_t_sgx[r]; mlp_bl_avg += mlp_t_bl[r]; }
         mlp_sgx_avg /= 5; mlp_bl_avg /= 5;
 
-        // ===== 闂傚倷娴囬褏鑺遍懖鈺佺筏濠电姵鐔紞鏍ь熆閼搁潧濮堥柛?=====
+        // ===== 闂傚倸鍊峰ù鍥敋瑜忛懞閬嶆嚃閳轰胶绛忔繝鐢靛У閻旑剛绱為弽褜鐔嗛柤鎼佹涧婵牓鏌?=====
         printf("\n===== Time-Series Classification Summary =====\n");
         printf("Dataset: Synthetic ECG arrhythmia detection (length=%d)\n", TS_LENGTH);
         printf("\n%-10s | %-12s | %-12s | %-10s | %-10s\n",
@@ -2136,14 +2410,14 @@ int SGX_CDECL main(int argc, char* argv[]) {
     if (test_mask & 0x800) {
         printf("\n\n############ LSTM on C-MAPSS (RUL Regression) ############\n");
 
-        // 閸旂姾娴囬弫鐗堝祦
+        // 闁告梻濮惧ù鍥极閻楀牆绁?
         CMAPSSData train_data = { 0 }, test_data = { 0 };
         if (load_cmapss_binary("cmapss_train.bin", &train_data) != 0 ||
             load_cmapss_binary("cmapss_test.bin", &test_data) != 0) {
             printf("Failed to load C-MAPSS data. Make sure cmapss_train.bin and cmapss_test.bin are in working directory.\n");
             free_cmapss(&train_data);
             free_cmapss(&test_data);
-            // 鐠哄疇绻冮張顒佺ゴ鐠?
+            // 閻犲搫鐤囩换鍐嫉椤掍胶銈撮悹?
         }
         else {
             int N_train = train_data.n_samples;
@@ -2151,7 +2425,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             int T = train_data.seq_len;
             int F = train_data.n_features;
 
-            // 鐡掑懎寮弫?
+            // 閻℃帒鎳庡顒勫极?
             const int   HIDDEN_SIZE = 32;
             const int   BATCH_SIZE = 32;
             const int   EPOCHS = 15;
@@ -2164,7 +2438,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             printf("  lr          = %.4f\n", LR);
             printf("  optimizer   = Adam\n\n");
 
-            // 閸掓繂顫愰崠?LSTM
+            // 闁告帗绻傞～鎰板礌?LSTM
             sgx_status_t init_ret;
             ecall_lstm_init(global_eid, &init_ret, F, HIDDEN_SIZE, T, LR);
             if (init_ret != SGX_SUCCESS) {
@@ -2175,11 +2449,11 @@ int SGX_CDECL main(int argc, char* argv[]) {
             else {
                 printf("LSTM initialized.\n\n");
 
-                // 缁犫偓閸楁洜娈戠槐銏犵穿閺佹壆绮嶉悽銊ょ艾 shuffle
+                // 缂佺姭鍋撻柛妤佹礈濞堟垹妲愰姀鐘电┛闁轰焦澹嗙划宥夋偨閵娿倗鑹?shuffle
                 int* indices = (int*)malloc(N_train * sizeof(int));
                 for (int i = 0; i < N_train; i++) indices[i] = i;
 
-                // 鐠侇厾绮屽顏嗗箚
+                // 閻犱緡鍘剧划灞筋嚗椤忓棗绠?
                 auto train_start = std::chrono::high_resolution_clock::now();
 
                 for (int epoch = 0; epoch < EPOCHS; epoch++) {
@@ -2200,7 +2474,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                     double* batch_y = (double*)malloc(BATCH_SIZE * sizeof(double));
 
                     for (int b = 0; b < n_batches; b++) {
-                        // 閺嬪嫰鈧?batch
+                        // 闁哄瀚伴埀?batch
                         for (int i = 0; i < BATCH_SIZE; i++) {
                             int idx = indices[b * BATCH_SIZE + i];
                             memcpy(&batch_X[i * T * F],
@@ -2209,7 +2483,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                             batch_y[i] = train_data.y[idx];
                         }
 
-                        // 鐠侇厾绮屾稉鈧稉?batch
+                        // 閻犱緡鍘剧划灞剧▔閳ь剚绋?batch
                         double batch_loss = 0;
                         ecall_lstm_train_batch(global_eid, &batch_loss,
                             batch_X, batch_y,
@@ -2235,7 +2509,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
                 free(indices);
 
-                // ===== 鐠囧嫪鍙婇敍姘躬濞村鐦梿鍡曠瑐缁?RMSE =====
+                // ===== 閻犲洤瀚崣濠囨晬濮橆剚韬繛鏉戭儓閻︻垶姊块崱鏇犵憪缂?RMSE =====
                 printf("\nEvaluating on test set...\n");
 
                 auto eval_start = std::chrono::high_resolution_clock::now();
@@ -2250,7 +2524,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                     int bs = BATCH_SIZE;
                     if ((b + 1) * BATCH_SIZE > N_test) bs = N_test - b * BATCH_SIZE;
 
-                    // 婵夘偄鍘?batch閿涘牊娓堕崥搴濈娑?batch 閸欘垵鍏樻稉宥嗗姬閿?
+                    // 濠靛鍋勯崢?batch闁挎稑鐗婂〒鍫曞触鎼存繄顏卞☉?batch 闁告瑯鍨甸崗妯荤▔瀹ュ棗濮柨?
                     for (int i = 0; i < bs; i++) {
                         int idx = b * BATCH_SIZE + i;
                         memcpy(&batch_X_test[i * T * F],
@@ -2272,7 +2546,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 auto eval_end = std::chrono::high_resolution_clock::now();
                 double eval_time = std::chrono::duration_cast<std::chrono::milliseconds>(eval_end - eval_start).count() / 1000.0;
 
-                // 鐠侊紕鐣?RMSE
+                // 閻犱緤绱曢悾?RMSE
                 double mse = 0;
                 for (int i = 0; i < N_test; i++) {
                     double err = y_pred[i] - test_data.y[i];
@@ -2389,7 +2663,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
                 free(indices);
 
-                // 鐠囧嫪鍙?
+                // 閻犲洤瀚崣?
                 printf("\nEvaluating on test set...\n");
                 auto eval_start = std::chrono::high_resolution_clock::now();
 
@@ -2608,7 +2882,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
     if (test_mask & 0x4000) {
         printf("\n\n############ CinC 2017 ECG Classification (Binary) ############\n");
 
-        // 閸旂姾娴?cinc2017 閺佺増宓侀敍鍧?閺?int32 鐎涙ê鍋嶉敍宀冩祮娑?double閿?
+        // 闁告梻濮惧ù?cinc2017 闁轰胶澧楀畵渚€鏁嶉崸?闁?int32 閻庢稒锚閸嬪秹鏁嶅畝鍐╃ギ濞?double闁?
         auto load_cinc = [](const char* fn, int& n, int& T, int& F, double*& X, double*& y) -> bool {
             FILE* fp = fopen(fn, "rb");
             if (!fp) return false;
@@ -2645,14 +2919,14 @@ int SGX_CDECL main(int argc, char* argv[]) {
         else {
             printf("Train: %d samples, Test: %d samples (T=%d, F=%d)\n", N_train, N_test, T, F);
 
-            // ... 閸氬酣娼伴惃鍕敩閻礁鐣崗銊ょ閺嶅嚖绱橦IDDEN_SIZE 缁涘鐡戦敍?
+            // ... 闁告艾閰ｅ浼存儍閸曨亜鏁╅柣顔荤閻ｎ剟宕楅妸銈囶伇闁哄秴鍤栫槐姗DDEN_SIZE 缂佹稑顦遍悺鎴︽晬?
 
             const int   HIDDEN_SIZE = 32;
             const int   BATCH_SIZE = 32;
             const int   EPOCHS = 15;
             const double LR = 0.005;
 
-            // === 濞村鐦?LSTM ===
+            // === 婵炴潙顑堥惁?LSTM ===
             printf("\n----- LSTM -----\n");
             sgx_status_t init_ret;
             ecall_lstm_init(global_eid, &init_ret, F, HIDDEN_SIZE, T, LR);
@@ -2694,7 +2968,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             auto train_end = std::chrono::high_resolution_clock::now();
             double lstm_train_time = std::chrono::duration_cast<std::chrono::milliseconds>(train_end - train_start).count() / 1000.0;
 
-            // 鐠囧嫪鍙?LSTM
+            // 閻犲洤瀚崣?LSTM
             double* y_pred = (double*)malloc(N_test * sizeof(double));
             int n_test_batches = (N_test + BATCH_SIZE - 1) / BATCH_SIZE;
             double* batch_X_test = (double*)malloc(BATCH_SIZE * T * F * sizeof(double));
@@ -2712,7 +2986,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             }
             free(batch_X_test); free(batch_pred);
 
-            // 鐠侊紕鐣婚幐鍥ㄧ垼閿涘潊ccuracy / precision / recall / F1閿?
+            // 閻犱緤绱曢悾濠氬箰閸ャ劎鍨奸柨娑樻綂ccuracy / precision / recall / F1闁?
             int TP = 0, FP = 0, FN = 0, TN = 0;
             for (int i = 0; i < N_test; i++) {
                 int pred = (y_pred[i] > 0.5) ? 1 : 0;
@@ -2735,7 +3009,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
             free(y_pred);
 
-            // === 濞村鐦?CfC閿涘牆鎮撻弽椋庢畱闁槒绶敍?==
+            // === 婵炴潙顑堥惁?CfC闁挎稑鐗嗛幃鎾诲冀妞嬪孩鐣遍梺顐ｆ缁额偊鏁?==
             printf("\n----- CfC -----\n");
             ecall_cfc_init(global_eid, &init_ret, F, HIDDEN_SIZE, T, LR);
 
@@ -2772,7 +3046,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             train_end = std::chrono::high_resolution_clock::now();
             double cfc_train_time = std::chrono::duration_cast<std::chrono::milliseconds>(train_end - train_start).count() / 1000.0;
 
-            // CfC 鐠囧嫪鍙?
+            // CfC 閻犲洤瀚崣?
             y_pred = (double*)malloc(N_test * sizeof(double));
             batch_X_test = (double*)malloc(BATCH_SIZE * T * F * sizeof(double));
             batch_pred = (double*)malloc(BATCH_SIZE * sizeof(double));
@@ -2819,7 +3093,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
     if (test_mask & 0x8000) {
         printf("\n\n############ CinC 2017 ECG 4-Class Classification (CfC) ############\n");
 
-        // 閸旂姾娴?4 缁粯鏆熼幑?
+        // 闁告梻濮惧ù?4 缂侇偆绮弳鐔煎箲?
         auto load_cinc4 = [](const char* fn, int& n, int& T, int& F, double*& X, int*& y) -> bool {
             FILE* fp = fopen(fn, "rb");
             if (!fp) return false;
@@ -2859,7 +3133,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             const int   N_CLASSES = 4;
             const double LR = 0.003;
 
-            // 鐠侇厾绮岄梿鍡欒閸掝偄鍨庣敮?
+            // 閻犱緡鍘剧划宀勬⒖閸℃瑨顫﹂柛鎺濆亜閸ㄥ海鏁?
             int train_dist[8] = { 0 };
             int test_dist[8] = { 0 };
             for (int i = 0; i < N_train; i++) train_dist[y_train[i]]++;
@@ -2928,7 +3202,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
                 free(indices);
 
-                // === 鐠囧嫪鍙?===
+                // === 閻犲洤瀚崣?===
                 printf("\nEvaluating on test set...\n");
                 auto eval_start = std::chrono::high_resolution_clock::now();
 
@@ -2969,7 +3243,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 auto eval_end = std::chrono::high_resolution_clock::now();
                 double eval_time = std::chrono::duration_cast<std::chrono::milliseconds>(eval_end - eval_start).count() / 1000.0;
 
-                // 濞ｉ攱绌惌鈺呮█ [閻喎鐤刔[妫板嫭绁碷
+                // 婵烇綁鏀辩粚顖炴儗閳哄懏鈻?[闁活亞鍠庨悿鍒擺濡澘瀚粊纰?
                 int cm[8][8] = { {0} };
                 int correct = 0;
                 for (int i = 0; i < N_test; i++) {
@@ -3011,7 +3285,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 double macro_f1 = (valid_classes > 0) ? f1_avg / valid_classes : 0;
                 printf("\nMacro F1: %.4f\n", macro_f1);
 
-                // CinC 2017 濮ｆ棁绂岀€规ɑ鏌熼幐鍥ㄧ垼閿涙1 楠炲啿娼庨敍鍫滅瑝閸?~ 缁紮绱?
+                // CinC 2017 婵絾妫佺粋宀€鈧蓱閺岀喖骞愰崶銊у灱闁挎稒顑? 妤犵偛鍟垮搴ㄦ晬閸粎鐟濋柛?~ 缂侇偂绱槐?
                 double f1_clinical = 0;
                 int clinical_classes = 0;
                 for (int c = 0; c < 3; c++) {  // N, A, O
@@ -3161,7 +3435,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
                 free(indices);
 
-                // === 璇勪及 ===
+                // === 鐠囧嫪鍙?===
                 printf("\nEvaluating on test set...\n");
                 auto eval_start = std::chrono::high_resolution_clock::now();
 
@@ -3199,7 +3473,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 auto eval_end = std::chrono::high_resolution_clock::now();
                 double eval_time = std::chrono::duration_cast<std::chrono::milliseconds>(eval_end - eval_start).count() / 1000.0;
 
-                // 娣锋穯鐭╅樀
+                // 濞ｉ攱绌惌鈺呮█
                 int cm[8][8] = { {0} };
                 int correct = 0;
                 for (int i = 0; i < N_test; i++) {
@@ -3271,7 +3545,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("Goal: detect statistically significant timing differences\n");
         printf("      between class predictions in SGX CfC inference.\n\n");
 
-        // 鍔犺浇 4 绫绘暟鎹?
+        // 閸旂姾娴?4 缁粯鏆熼幑?
         auto load_cinc4 = [](const char* fn, int& n, int& T, int& F, double*& X, int*& y) -> bool {
             FILE* fp = fopen(fn, "rb");
             if (!fp) return false;
@@ -3321,7 +3595,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 free(X_test); free(y_test);
             }
             else {
-                // 璁粌锛堜笌 G 閫夐」涓€鑷寸殑閫昏緫锛?
+                // 鐠侇厾绮岄敍鍫滅瑢 G 闁銆嶆稉鈧懛瀵告畱闁槒绶敍?
                 int* indices = (int*)malloc(N_train * sizeof(int));
                 for (int i = 0; i < N_train; i++) indices[i] = i;
 
@@ -3354,12 +3628,12 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
                 printf("\nStep 2: Build per-class sample pools from training set\n");
 
-                // 涓烘瘡绫诲悇鏀堕泦 N_PER_CLASS 涓牱鏈紙涓嶅灏遍噸澶嶄娇鐢級
+                // 娑撶儤鐦＄猾璇叉倗閺€鍫曟肠 N_PER_CLASS 娑擃亝鐗遍張顒婄礄娑撳秴顧勭亸閬嶅櫢婢跺秳濞囬悽顭掔礆
                 int class_count[8] = { 0 };
                 for (int i = 0; i < N_train; i++) class_count[y_train[i]]++;
 
                 int max_needed = N_PER_CLASS;
-                // 缁欐瘡绫绘瀯寤烘牱鏈睜
+                // 缂佹瑦鐦＄猾缁樼€鐑樼壉閺堫剚鐫?
                 int** class_pools = (int**)malloc(N_CLASSES * sizeof(int*));
                 int* pool_sizes = (int*)malloc(N_CLASSES * sizeof(int));
                 for (int c = 0; c < N_CLASSES; c++) {
@@ -3376,8 +3650,8 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 printf("\nStep 3: Run 4000 randomly-interleaved inferences (1000 per class)\n");
                 printf("        + %d warmup runs (excluded)\n", WARMUP);
 
-                // 鏋勯€犳祴閲忚鍒掞細N_PER_CLASS 脳 4 绫?涓帹鐞嗕换鍔?
-                // 鐢?(label, sample_idx) 琛ㄧず锛岄殢鏈烘墦涔?
+                // 閺嬪嫰鈧姵绁撮柌蹇氼吀閸掓帪绱癗_PER_CLASS 鑴?4 缁?娑擃亝甯归悶鍡曟崲閸?
+                // 閻?(label, sample_idx) 鐞涖劎銇氶敍宀勬閺堢儤澧︽稊?
                 int total_runs = N_PER_CLASS * N_CLASSES;
                 int* run_labels = (int*)malloc(total_runs * sizeof(int));
                 int* run_samples = (int*)malloc(total_runs * sizeof(int));
@@ -3389,7 +3663,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                         k++;
                     }
                 }
-                // 闅忔満鎵撲贡
+                // 闂呭繑婧€閹垫挷璐?
                 srand(20260629);
                 for (int i = total_runs - 1; i > 0; i--) {
                     int j = rand() % (i + 1);
@@ -3397,18 +3671,18 @@ int SGX_CDECL main(int argc, char* argv[]) {
                     int tmp_s = run_samples[i]; run_samples[i] = run_samples[j]; run_samples[j] = tmp_s;
                 }
 
-                // 娴嬮噺
+                // 濞村鍣?
                 double* timings_us = (double*)malloc(total_runs * sizeof(double));
                 double* X_single = (double*)malloc(T * F * sizeof(double));
                 double  probs_single[8];
 
-                // 棰勭儹
+                // 妫板嫮鍎?
                 for (int w = 0; w < WARMUP; w++) {
                     memcpy(X_single, &X_train[run_samples[w] * T * F], T * F * sizeof(double));
                     ecall_cfc_mc_predict_batch(global_eid, X_single, probs_single, 1, T, F, T * F, N_CLASSES);
                 }
 
-                // 姝ｅ紡娴嬮噺
+                // 濮濓絽绱″ù瀣櫤
                 printf("        Measuring... (this takes a few minutes)\n");
                 for (int i = 0; i < total_runs; i++) {
                     memcpy(X_single, &X_train[run_samples[i] * T * F], T * F * sizeof(double));
@@ -3422,7 +3696,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 }
                 free(X_single);
 
-                // 鍐?CSV
+                // 閸?CSV
                 printf("\nStep 4: Writing timing_results.csv\n");
                 FILE* csv = fopen("timing_results.csv", "w");
                 if (csv) {
@@ -3437,7 +3711,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                     printf("        Saved: timing_results.csv (%d rows)\n", total_runs);
                 }
 
-                // 绠€鍗曠粺璁℃瑙堬紙璇︾粏缁熻浜ょ粰 Python锛?
+                // 缁犫偓閸楁洜绮虹拋鈩冾洤鐟欏牞绱欑拠锔剧矎缂佺喕顓告禍銈囩舶 Python閿?
                 printf("\nStep 5: Quick per-class summary (full stats in Python)\n");
                 double sum[8] = { 0 }, sq[8] = { 0 };
                 int cnt[8] = { 0 };
@@ -3472,18 +3746,18 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
     if (test_mask & 0x40000) {
         run_http_test_server();
-        // 杩欓噷浼氫竴鐩村惊鐜紝涓嶄細杩斿洖
+        // 鏉╂瑩鍣锋导姘閻╂潙鎯婇悳顖ょ礉娑撳秳绱版潻鏂挎礀
     }
 
 
 
     // ============================================================
-// 闂傚倷绀侀幖顐λ囬锕€鐤炬繝濠傛噹閸ㄦ繈骞栧ǎ顒€濡奸柣鎾寸箞閺屻倕霉鐎ｎ偅鐝曟繝娈垮灠閵堟悂寮婚弴銏犻唶婵犻潧鐗嗛埅鍗炩攽閳╁啫绲婚柣妤€锕﹂幑銏犫攽鐎ｎ亜宓嗛梺缁樻⒒绾爼骞忔繝姘拺?
+// 闂傚倸鍊风粈渚€骞栭位鍥敃閿曗偓閻ょ偓绻濇繝鍌涘櫣闁搞劍绻堥獮鏍庨鈧俊濂告煟閹惧绠為柡灞诲€曢湁閻庯綆鍋呴悵鏇熺節濞堝灝鐏犻柕鍫熸倐瀵寮撮姀鐘诲敹濠电娀娼ч悧鍡涘焻閸楃偐鏀介柍鈺佸暙缁插鏌ｅΔ鈧敃锕傚箲閵忕姭鏀介悗锝庝簻瀹撳棝姊虹紒妯烩拻缁绢厼鐖奸獮蹇旂節濮橆厸鎷?
 // ============================================================
     if (test_mask & 0x20) {
         printf("\n\n############ Remote Attestation Demo ############\n");
 
-        // 1. 闂傚倸鍊风粈渚€宕ョ€ｎ喖纾块柟鎯版鎼村﹪鏌ら懝鎵牚濞存粌缍婇弻娑㈠Ψ椤旂厧顫悗瑙勬尫缁舵岸寮婚妶鍥╃煓閻犳亽鍔嬬划鐢告⒑瀹曞洨甯涙慨濠呭吹濡叉劙骞掑Δ鈧悞?Enclave 闂?MRENCLAVE闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸嬪鏌熼幍顔碱暭妞ゃ儱锕弻宥夊传閸曨偀鍋撴繝姘モ偓鍛存倻閼恒儳鍘鹃梺璇″幗鐢帡宕濋妶澶嬬厱闁靛鍎崑銏ゆ煙椤旇偐绉虹€规洘鍎奸ˇ鎶芥煥濞戞瑦鈷掔紒?
+        // 1. 闂傚倸鍊搁崐椋庣矆娓氣偓瀹曘儳鈧綆鍠栫壕鍧楁煙閹増顥夐幖鏉戯躬閺屻倝鎳濋幍顔肩墯婵炲瓨绮岀紞濠囧蓟濞戙垹唯妞ゆ梻鍘ч～顐︽倵鐟欏嫭灏紒鑸靛哺瀵濡堕崶鈺冪厯闁荤姵浜介崝瀣垝閻㈠憡鈷戠€规洖娲ㄧ敮娑欐叏婵犲懎鍚规俊鍙夊姍楠炴帒螖閳ь剟鎮?Enclave 闂?MRENCLAVE闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁稿顑夐弻鐔煎箥椤旂⒈鏆銈冨劚閿曨亪寮诲澶婁紶闁告洦鍋€閸嬫挻绻濆銉㈠亾閸涘瓨鍊婚柤鎭掑劤閸橀箖姊虹拠鈥冲箺閻㈩垱甯″畷婵嬪Χ婢跺鍘遍梺闈涱焾閸庮垶宕戦姀銈嗙厵妞ゆ棁鍋愮粔铏光偓瑙勬礃閸庡ジ藝閹惰姤鐓ユ繛鎴炵懄閳锋帞绱?
         uint8_t mrenclave[32];
         sgx_status_t ra_ret = ecall_get_mrenclave(global_eid, &ra_ret, mrenclave);
 
@@ -3495,7 +3769,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("    (This is the cryptographic hash of the enclave code,\n");
         printf("     proving exactly which code is running inside SGX.)\n");
 
-        // 2. 闂傚倸鍊烽悞锕傛儑瑜版帒鍨傚┑鐘宠壘缁愭鏌熼悧鍫熺凡闁?Enclave Report
+        // 2. 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒閸ㄥ倸鈹戦悩瀹犲缂佹劖顨婇弻鐔兼偋閸喓鍑￠梺?Enclave Report
         sgx_target_info_t target_info = { 0 };
         sgx_report_t report = { 0 };
         ecall_create_report(global_eid, &ra_ret, &target_info, &report);
@@ -3504,7 +3778,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("    Report size: %zu bytes\n", sizeof(sgx_report_t));
         printf("    Contains: MRENCLAVE, MRSIGNER, attributes, CPU SVN, MAC\n");
 
-        // 3. 闂傚倸鍊风粈渚€骞栭銈傚亾濮樼厧澧柡鍛板煐缁傛帞鈧綆鈧?Report 濠电姷鏁搁崑鐐哄垂閸洖绠归柍鍝勬噹閸屻劑鏌熼鍡忓亾闁哄妫冮弻鐔告綇閸撗呮殸缂備讲鍋撻柛宀€鍋為悡娆撴煙椤栨稒绶茬悮姘舵⒑閸濆嫭顥為柣鈺婂灠铻為柛娑欐儗閺佸棗顭跨捄鐚存缂併劎鏁诲娲传閵夈儰鏉梺绋匡攻閻楁粎鍒掑鑸电劶鐎广儱鎳愰崝鎾⒑閸涘﹤澹冮柛娑卞灱濡?
+        // 3. 闂傚倸鍊搁崐椋庣矆娓氣偓楠炴牠顢曢妶鍌氫壕婵鍘ф晶顖炴煛閸涙澘鐓愮紒鍌涘笧閳ь剨缍嗛埀?Report 婵犵數濮烽弫鎼佸磻閻愬搫鍨傞柛顐ｆ礀缁犲綊鏌嶉崫鍕櫣闁稿被鍔戦弻鐔碱敍閸″繐浜鹃梺鍝勵儐濡啴寮婚悢鍛婄秶闁告挆鍛缂傚倷璁查崑鎾绘煕瀹€鈧崑鐐烘偂濞嗘挻鐓欐い鏍ㄧ⊕缁惰尙鎮鑸碘拺闁告繂瀚ˉ鐐烘煟閳哄﹤鐏犻摶鐐烘煕濞戞瑦鍎楅柡浣告椤法鎹勯悮瀛橆暭缂備降鍔庨弫璇差潖濞差亜浼犻柕澶堝劙閺夘參姊虹粙鍖℃敾闁绘绮庨崚鎺戭潩閼哥數鍔堕悗骞垮劚閹虫劙宕濋幘顔解拺闁告稑锕ゆ竟鍐煕濞戝崬鐏辨俊?
         printf("\n[3] Report Body Details:\n");
         printf("    MRENCLAVE:  ");
         for (int i = 0; i < 32; i++) printf("%02x", report.body.mr_enclave.m[i]);
@@ -3524,26 +3798,26 @@ int SGX_CDECL main(int argc, char* argv[]) {
     }
 
     // ============================================================
-// 缂傚倸鍊搁崐鐑芥倿閿曗偓铻為煫鍥ㄧ☉閸ㄥ倸霉閸忓吋缍戦柡鍕╁劤閳ь剙鍘滈崑鎾绘煃瑜滈崜娑㈠礆閹烘鐓涢柛婊€鐒﹂弲顒€鈹戦绛嬬劸濡炲顭堥…鍧楀冀閵娿倗绠氶梺闈涚墕濞层倕鐡梻浣规た閸樺ジ藝閸楃倣锝夊箛椤撶儐鍤ら梺鍝勵槹閸ㄥ綊藝闁秵鈷戦柛娑橈梗缁堕亶鏌涘Ο鍦煓鐎?Enclave 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟伴惌娆撴煙鐎电啸缁?闂傚倸鍊搁崐椋庣矆娴ｉ缚濮抽梺顒€绉寸壕濠氭煙閹呮憼闁告瑥绻橀弻銊モ攽閸℃浼傞梺绋跨箰閺堫剛鎹㈠☉銏犻唶闁绘棃顥撴导灞轿旈悩闈涗汗闁稿鎸剧槐鎾诲磼濞嗘垵濡介柦鍐哺閵囧嫯鐔侀柛銉ｅ妷閹?
+// 缂傚倸鍊搁崐鎼佸磹閻戣姤鍊块柨鏇楀亾閾荤偤鐓崶銊р槈闁搞劌鍊搁湁闁稿繐鍚嬬紞鎴︽煛閸曗晛鍔ら柍褜鍓欓崢婊堝磻閹剧粯鐓冪憸婊堝礈濞戙垹绀嗛柟鐑橆殔閻撴盯鏌涘鈧悞锕傚疾椤掆偓閳规垿顢欑粵瀣姼婵＄偛顕…鍫モ€﹂崸妤€鍐€闁靛鍊楃粻姘舵⒑闂堟稓澧曟繛灞傚€曢悺顓㈡⒒娴ｈ銇熼柛妯恒偢钘濋柛妤冨€ｉ敐澶婄疀妞ゆ挾鍎愰崵銈夋⒑閸濆嫷妲归柛銊ョ秺钘濋梺顒€绉甸埛鎴︽煕濞戞﹫姊楃紒鍫曚憾閺屾稑螣閸︻厾鐓撻悗?Enclave 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯浼存儗濞嗘挻鐓欓悗鐢殿焾鍟哥紒?闂傚倸鍊搁崐鎼佸磹妞嬪海鐭嗗ù锝夌細婵娊姊洪鈧粔瀵稿婵犳碍鐓欓柟顖嗗懏鎲奸梺鍛婄懃缁绘﹢寮婚妸銉㈡斀闁糕剝顨忔导鍌炴⒑缁嬭法绠伴柡鍫墰閹广垹鈽夐姀鐘诲敹闂佺粯妫冮ˉ鎾村鐏炶娇鏃堟偐闂堟稐姹楅梺绋款儐閹稿墽妲愰幘璇茬＜婵炲棙鍨垫俊浠嬫煢閸愵參鍝洪柕鍥у閻斾線鏌涢妷锝呭Ψ闁?
 // ============================================================
     if (test_mask & 0x08) {
         printf("\n\n############ End-to-End Experiment (with Enclave lifecycle) ############\n");
 
-        // 闂傚倸鍊烽懗鍫曗€﹂崼銏″床闁规壆澧楅崑瀣煙閹规劦鍤欑紓浣叉櫊閺屾洝绠涢弴鐑嗘綑闂佸湱鍎ら幐缁樺垔閹绢喗鐓曟繝闈涘閸斻倕顫㈤崶顒佲拻濞达絽鎲￠崯鐐烘煙缁嬫寧鎲哥紒顔芥⒒閹瑰嫮鎮伴埄鍐簴?Enclave闂傚倸鍊烽悞锔锯偓绗涘懐鐭欓柟杈鹃檮閸ゆ劖銇勯弽顐粶闂傚偆鍨遍妵鍕冀閵娧€妲堢紓浣稿閸嬨倝寮诲☉銏犖ㄩ柟瀛樼箓閳ь剛绮妵娆忕暦閸モ晝锛濇繛杈剧秬椤藟閺冨牊鐓曢柕濞垮€曞畵鍡欌偓瑙勬礀閹碱偊鎮惧┑瀣劦妞ゆ帒鍊搁崹婵嬫煃閸濆嫭濯奸柡浣哥У缁绘盯骞嬮悙鍙夋儧闂佺顑囬崑銈夊蓟?
+        // 闂傚倸鍊搁崐鐑芥嚄閸洍鈧箓宕奸姀鈥冲簥闂佽澹嗘晶妤呭磻鐎ｎ喗鐓欓柟瑙勫姦閸ゆ瑧绱撴担鍙夋珚闁哄本娲濈粻娑㈠即閻戝棙缍戦梻浣告贡閸庛倝骞愮紒妯哄灁闁圭虎鍠楅悡鏇熺節闂堟稑顏╅柛鏂诲€曢～銏ゅ炊椤掍讲鎷绘繛杈剧到閹诧繝宕悙鐑樼厵缂佸瀵ч幉鍝ョ磼椤旇姤鈷掗柟鐟板閹即鍩勯崘顏冪按?Enclave闂傚倸鍊搁崐鐑芥倿閿旈敮鍋撶粭娑樻噽閻瑩鏌熸潏楣冩闁搞倖鍔栭妵鍕冀椤愵澀绮堕梻鍌氬亞閸ㄩ亶濡甸崟顖氬唨闁靛ě鈧Σ鍫㈢磽娴ｇ顣抽柛瀣ㄥ€濆璇测槈閵忕姈銊╂煙鐎涙绠撻柍褜鍓涚划顖炲Φ濞嗗繒鏆﹂柛銉㈡櫇閿涙繃绻涙潏鍓хК妞ゎ偄顦佃棢闁哄啫鐗婇悡鏇㈡煏婵炲灝鈧洖鐣甸崱娆屽亾鐟欏嫭绀€闁圭⒈鍋婇幃鎯р攽鐎ｎ亞鍔﹀銈嗗笒閸婃悂宕瑰┑瀣厓闁告繂瀚刊濂告煛娴ｅ摜校缂佺粯鐩獮瀣倷閸欏鍎ч梻浣侯焾椤戝洭宕戦妶澶婅摕?
         sgx_destroy_enclave(global_eid);
 
         const int E2E_RUNS = 10;
-        double e2e_sgx_total[E2E_RUNS];     // 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟伴惌娆撴煙鐎电啸缁?+ 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘?+ 闂傚倸鍊搁崐椋庣矆娴ｉ缚濮抽梺顒€绉寸壕濠氭煙閹呮憼闁?
-        double e2e_sgx_create[E2E_RUNS];    // 闂傚倸鍊风粈渚€骞夐敓鐘冲仭妞ゆ牗绋撻々鍙夌節婵犲倻澧曢柛銊ュ€块弻娑樜旈崘銊ュ闂?
-        double e2e_sgx_train[E2E_RUNS];     // 闂傚倸鍊风粈渚€骞夐敓鐘冲仭妞ゆ牗绋撻々鏌ユ煥濠靛棭妯堥柡浣革躬閺屾盯寮撮妸銉ョ缂?
-        double e2e_sgx_destroy[E2E_RUNS];   // 闂傚倸鍊风粈渚€骞夐敓鐘冲仭妞ゆ牗绋撻々鍙夈亜韫囨挾澧曠紓浣叉櫊閺屾洝绠涢弴鐑嗘綑?
-        double e2e_bl_total[E2E_RUNS];      // Baseline 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘濠囨倵閸忓浜鹃梺鍛婃处閸嬪棝鎯堥崟顖涒拺闁告挻褰冩禍婵囩箾閸欏鑰块柡?
+        double e2e_sgx_total[E2E_RUNS];     // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯浼存儗濞嗘挻鐓欓悗鐢殿焾鍟哥紒?+ 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮?+ 闂傚倸鍊搁崐鎼佸磹妞嬪海鐭嗗ù锝夌細婵娊姊洪鈧粔瀵稿婵犳碍鐓欓柟顖嗗懏鎲奸梺?
+        double e2e_sgx_create[E2E_RUNS];    // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画濡炪倖鐗楃粙鎾汇€呴崣澶岀瘈濠电姴鍊绘晶鏇㈡煕閵娿儱鈧潡寮诲☉妯滄棃宕橀妸銉ヮ棊闂?
+        double e2e_sgx_train[E2E_RUNS];     // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画濡炪倖鐗楃粙鎾汇€呴弻銉︾叆婵犻潧妫Ο鍫ユ煛娴ｉ潻韬柡灞剧洴瀵挳濡搁妷銉ь啋缂?
+        double e2e_sgx_destroy[E2E_RUNS];   // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鍐蹭画濡炪倖鐗楃粙鎾汇€呴崣澶堜簻闊洦鎸炬晶鏇犵磽娴ｅ弶娅婇柡灞炬礉缁犳盯寮撮悜鍡樼稇?
+        double e2e_bl_total[E2E_RUNS];      // Baseline 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮樻繝鍥ㄥ€甸柛蹇擃槸娴滈箖姊洪崨濠冨闁稿妫濋幆鍫ュ礋椤栨稈鎷洪梺鍛婃尰瑜板啯绂嶅┑鍥╃闁告瑥顧€閼板潡鏌?
 
         for (int r = 0; r < E2E_RUNS; r++) {
-            // ===== SGX 缂傚倸鍊搁崐鐑芥倿閿曗偓铻為煫鍥ㄧ☉閸ㄥ倸霉閸忓吋缍戦柡鍕╁劤閳ь剙鍘滈崑鎾绘煃瑜滈崜娑㈠礆?=====
+            // ===== SGX 缂傚倸鍊搁崐鎼佸磹閻戣姤鍊块柨鏇楀亾閾荤偤鐓崶銊р槈闁搞劌鍊搁湁闁稿繐鍚嬬紞鎴︽煛閸曗晛鍔ら柍褜鍓欓崢婊堝磻閹剧粯鐓冪憸婊堝礈濞戙垹绀?=====
             auto total_start = std::chrono::high_resolution_clock::now();
 
-            // 1. 闂傚倸鍊风粈渚€骞夐敍鍕殰婵°倕鍟伴惌娆撴煙鐎电啸缁?Enclave
+            // 1. 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢崯浼存儗濞嗘挻鐓欓悗鐢殿焾鍟哥紒?Enclave
             auto create_start = std::chrono::high_resolution_clock::now();
             sgx_enclave_id_t eid = 0;
             sgx_launch_token_t tok = { 0 };
@@ -3552,13 +3826,13 @@ int SGX_CDECL main(int argc, char* argv[]) {
             auto create_end = std::chrono::high_resolution_clock::now();
             e2e_sgx_create[r] = std::chrono::duration_cast<std::chrono::milliseconds>(create_end - create_start).count();
 
-            // 2. 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘?
+            // 2. 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮?
             auto train_start = std::chrono::high_resolution_clock::now();
             ecall_train(eid, X, y, n_train, N_FEATURES, n_train * N_FEATURES, 0.01, 3000);
             auto train_end = std::chrono::high_resolution_clock::now();
             e2e_sgx_train[r] = std::chrono::duration_cast<std::chrono::milliseconds>(train_end - train_start).count();
 
-            // 3. 闂傚倸鍊搁崐椋庣矆娴ｉ缚濮抽梺顒€绉寸壕濠氭煙閹呮憼闁?Enclave
+            // 3. 闂傚倸鍊搁崐鎼佸磹妞嬪海鐭嗗ù锝夌細婵娊姊洪鈧粔瀵稿婵犳碍鐓欓柟顖嗗懏鎲奸梺?Enclave
             auto destroy_start = std::chrono::high_resolution_clock::now();
             sgx_destroy_enclave(eid);
             auto destroy_end = std::chrono::high_resolution_clock::now();
@@ -3579,7 +3853,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 e2e_sgx_total[r], e2e_bl_total[r]);
         }
 
-        // 闂傚倷娴囧畷鍨叏瀹曞洦顐介柕鍫濇处椤洟鏌￠崶銉ョ仾闁稿鏅涢埞鎴︽偐閾忣偆娈ら悗瑙勬尫缁舵岸寮诲☉銏犵疀妞ゆ巻鍋撶紒鐙欏懐纾界€广儱鎳忛ˉ銏ゆ煛?
+        // 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煏閸繃澶勬い顐ｆ礋閺岋繝宕堕妷銉т痪闂佺顑傞弲娑㈠煘閹达附鍋愰柧蹇ｅ亞濞堛倝鎮楃憴鍕矮缂佽埖宀稿璇测槈閵忕姷鐤€濡炪倖宸婚崑鎾剁磼閻欐瑥鎳愮壕鐣屸偓骞垮劚閹冲繘藟閵忋倖鐓?
         double avg_create = 0, avg_train = 0, avg_destroy = 0, avg_total = 0, avg_bl = 0;
         for (int r = 0; r < E2E_RUNS; r++) {
             avg_create += e2e_sgx_create[r];
@@ -3603,7 +3877,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
         printf("\nEnd-to-End Overhead: %.2f%%\n", (avg_total - avg_bl) / avg_bl * 100);
         printf("Training-Only Overhead: %.2f%%\n", (avg_train - avg_bl) / avg_bl * 100);
 
-        // 濠电姷鏁搁崕鎴犲緤閽樺娲晜閻愵剙搴婇梺绋跨灱閸嬬偤宕戦妶澶嬬厪濠电偟鍋撳▍鍛磼閳?CSV
+        // 婵犵數濮烽弫鎼佸磿閹寸姴绶ら柦妯侯棦濞差亝鏅滈柣鎰靛墮鎼村﹪姊虹粙璺ㄧ伇闁稿鍋ゅ畷鎴﹀Χ婢跺鍘繝鐢靛仧閸嬫挸鈻嶉崨顖滅＜闁?CSV
         FILE* e2e_fp = fopen("e2e_results.csv", "w");
         if (e2e_fp) {
             fprintf(e2e_fp, "run,sgx_create,sgx_train,sgx_destroy,sgx_total,baseline\n");
@@ -3616,7 +3890,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             printf("Results saved to: e2e_results.csv\n");
         }
 
-        // 闂傚倸鍊搁崐鐑芥倿閿曚降浜归柛鎰典簽閻捇鏌ｉ姀銏╃劸闁藉啰鍠庨埞鎴︽偐閸欏鎮欑紓浣插亾闁糕剝顭囩粻楣冩煙鐎电鍓遍柣鎺旀櫕缁?Enclave 濠电姷鏁搁崑娑㈩敋椤撶喐鍙忓ù鍏兼綑绾惧潡鏌熷▓鍨灓闁活厽宀搁弻娑㈩敃閿濆棛顦ラ柣鐔哥懕缁犳捇鐛弽銊︾秶闁告挆鍕还闂?remote attestation 婵犵數濮烽弫鍛婃叏闂堟耽鍝勎熸笟顖涚稁婵犵數濮甸懝鐐攰?
+        // 闂傚倸鍊搁崐鎼佸磹閻戣姤鍊块柨鏇氶檷娴滃綊鏌涢幇鍏哥敖闁活厽鎹囬弻锝夊閵忊晝鍔搁梺钘夊暟閸犲酣鍩為幋锔藉亹闁告瑥顦伴幃娆戠磽娴ｆ彃浜鹃梺绯曞墲椤洨绮绘ィ鍐╃厵閻庣數顭堥崜閬嶆煟閹烘梹娅曠紒?Enclave 婵犵數濮烽弫鎼佸磻濞戙埄鏁嬫い鎾跺枑閸欏繐霉閸忓吋缍戠痪鎯ф健閺岀喎鈻撻崹顔界亾闂佹椿鍘藉畝鎼佸蓟濞戙埄鏁冮柨婵嗘椤︺儵鏌ｉ悢鍝ユ嚂缂佺姵鎹囬悰顕€寮介妸锔剧Ф闂佸憡鎸嗛崟顐¤繕闂?remote attestation 濠电姷鏁告慨鐑藉极閸涘﹥鍙忛梻鍫熻€介崫鍕庣喐绗熼娑氱▉濠电姷鏁告慨鐢告嚌閻愵剦鏀?
         sgx_create_enclave(ENCLAVE_FILE, SGX_DEBUG_FLAG, &token, &updated, &global_eid, NULL);
 
 
@@ -3624,12 +3898,12 @@ int SGX_CDECL main(int argc, char* argv[]) {
 
 
     // ============================================================
-// 闂傚倸鍊风粈渚€骞夐敓鐘茬闁哄洢鍨圭粻鐘诲箹濞ｎ剙濡介柛瀣ㄥ€濋弻鏇熺箾閻愵剚鐝旈梺鍛婂灩婵挳濡撮幒鎴僵闁挎繂鎳嶆竟鏇熺節绾板纾块柛瀣尭椤啴鎸婃径灞炬闂侀潧绻嗛幊鍥磻閹剧粯鏅查幖瀛樼箘閻╁骸顪冮妶搴′簼婵﹤婀遍幑銏犫槈閵忕姷楠囬梺瑙勬儗閸樺ジ宕滈悽鍛娾拺?
+// 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁撻悩鑼槷闂佸搫娲㈤崹鍦不閻樿绠规繛锝庡墮婵′粙鏌涚€ｃ劌鈧繈寮婚弴鐔虹闁绘劦鍓氶悵鏃堟⒑閸涘﹤鐏╁┑顔芥尦婵℃挳骞掗幋顓熷兊闂佹寧绻傞幊宥嗙珶閺囩喓绡€缁炬澘顦辩壕鍧楁煕鐎ｎ偅灏い顏勫暣閹稿﹥寰勭仦鐐啎闂備線娼х换鍡涘箠閸ヮ剙纾婚柟鍓х帛閺呮煡骞栫€涙绠橀柣鈺侀椤啴濡舵惔鈥茬凹濠殿喖锕ゅ﹢閬嶅箲閵忕姭妲堥柕蹇曞Х妤犲洭姊虹憴鍕剹闁告ê銈稿畷婊堟偨閸涘ň鎷?
 // ============================================================
     if (test_mask & 0x10) {
         printf("\n\n############ Memory Limit Stress Test ############\n");
 
-        // 婵犵數濮烽弫鎼佸磻閻愬樊鐒芥繛鍡樻惄閺佸嫰鏌涢鐘插姕闁稿骸锕ラ妵鍕冀閵娧佲偓鎺楁煃缂佹ɑ鈷掗柍褜鍓欑粻宥夊磿闁秴绠犻煫鍥ㄧ☉绾惧綊姊洪鈧粔鐢告偂濞戞◤褰掓晲閸涱喗鍎撳銈忕秬閸嬫劙鍩€椤掑喚娼愰柟鍝ュ厴閹虫宕奸弴鐐电枀闂佸湱铏庨崰鏍矆鐎ｎ偁浜?
+        // 濠电姷鏁告慨鐑藉极閹间礁纾婚柣鎰▕閻掕姤绻涢崱妯绘儎闁轰礁瀚伴弻娑㈩敃閻樻彃濮曢梺绋块閿曘儵濡甸崟顖氬唨闁靛ě浣插亾閹烘鐓冪紓浣股戦埛鎺楁煃瑜滈崜娆戠不瀹ュ纾块梺顒€绉寸粻鐘荤叓閸ャ劎鈽夌痪鎯х秺濮婃椽顢楅埀顒傜矓閻㈠憡鍋傛繛鎴炩棨瑜版帗鏅查柛娑卞枟閸庢挸顪冮妶蹇曠К闁稿鍔欓崺鈧い鎺戝枤濞兼劙鏌熼崫銉ュ幋闁硅櫕顨婂畷濂稿即閻愮數鏋€闂備礁婀遍搹搴ㄥ窗閺嶎偆鐭嗛悗锝庡亖娴?
         struct MemTestConfig {
             int n_samples;
             int n_features;
@@ -3665,7 +3939,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             int ni = mem_configs[c].n_iterations;
             double data_mb = (double)(ns * nf * sizeof(double)) / (1024.0 * 1024.0);
 
-            // 闂傚倸鍊风粈渚€骞夐敍鍕殰闁圭儤鍤﹀☉妯锋斀閻庯綆浜滈崑宥夋⒑闂堟稓澧曟い锕€宕悾鍨瑹閳ь剟寮诲☉銏犵闁肩⒈鍓欐俊浠嬫⒑閸濆嫭鍣洪柟顔煎€垮濠氭偄鐞涒€充壕婵炴垶顏鍛弿闁搞儺鍓氶悡娆愩亜閺傝￥鍋㈤柛娆忓椤ㄣ儵鎮欏顔煎壎濡ょ姷鍋涘ú顓€佸鈧幃銏ゅ礈閹绘帗娅冮梻鍌氬€烽懗鍫曘€佹繝鍥舵晪闁哄稁鍘奸梻顖涖亜閺嶃劎鐭嬫い顐ｆ礃缁绘盯宕卞Ο璇查瀺闂?malloc 闂傚倸鍊烽悞锕傚箖閸洖纾块柧蹇ｅ亝閸欏繒鈧娲栧ú锔锯偓姘煼閺岋綁寮崒姘粯闂佸憡鍔忛崑鎾绘⒒娴ｇ顥忛柛瀣尵缁辩偤宕卞銏＄洴瀹曘劑顢樺☉娆樻綌闂備浇顫夐崕宕囧椤撶偟姣堢紓鍌氬€烽悞锕傘€冮崨鏉戠疇婵せ鍋撶€?
+            // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹闂佸湱鍎ら崵锕€鈽夊Ο閿嬫杸闁诲函缍嗘禍婊堝磻瀹ュ鈷戦梻鍫熺〒婢ф洘銇勯敃鈧畷顒勬偩閸偆鐟归柍褜鍓熷璇测槈閵忕姷顔掗梺鑲┾拡閸撴瑦淇婃禒瀣拺闁告繂瀚崳娲煙椤旂厧鈧灝顕ｆ繝姘亜閻炴稈鈧厖澹曞┑鐐村灦椤忣亪顢旈崨顔煎伎闂佹悶鍎洪崜姘舵偂濞嗘劑浜滈柡鍌濓骏閸嬨垽鏌涘▎蹇擃仾妞ゃ劊鍎甸幃娆忣啅椤旂厧澹庢俊銈囧Х閸嬫稑煤椤擃潿鈧礁顫滈埀顒勫箖閵忋倕绀堥柟缁樺笚濞呭啴姊婚崒姘偓鐑芥嚄閸洏鈧焦绻濋崶鑸垫櫔闂佸搫绋侀崢濂告⒒椤栨稏浜滈柡宥冨妿閻銇勯锝嗙缂佺粯鐩畷鍗炍熺拠鏌ョ€洪梻?malloc 闂傚倸鍊搁崐鐑芥倿閿曞倸绠栭柛顐ｆ礀绾惧潡鏌ц箛锝呬簼闁告瑥绻掗埀顒冾潐濞叉牕煤閿旈敮鍋撳顒夌吋闁哄矉缍佸顕€宕掑顑跨帛闂備礁鎲￠崝蹇涘磻閹剧粯鈷掑ù锝囶焾椤ュ繘鏌涚€ｎ偅灏电紒杈╁仱瀹曞崬顪冮姀锛勬创鐎规洏鍔戦、妯衡槈濞嗘ɑ缍岄梻鍌欐祰椤宕曞畷鍥ь棜妞ゆ挾鍋熷В鍫㈢磽閸屾艾鈧兘鎮為敃鍌樷偓鍐川閺夋垹鐤囧┑顔姐仜閸嬫挾鈧?
             double* X_synth = (double*)malloc((size_t)ns * nf * sizeof(double));
             int* y_synth = (int*)malloc((size_t)ns * sizeof(int));
 
@@ -3676,17 +3950,17 @@ int SGX_CDECL main(int argc, char* argv[]) {
                 continue;
             }
 
-            // 闂傚倸鍊烽悞锕傛儑瑜版帒鍨傚┑鐘宠壘缁愭鏌熼悧鍫熺凡闁搞劌鍊归幈銊ノ熼崹顔惧帿闂佹娊鏀卞ú鐔兼偂椤愶箑鐐婇柕濠忚吂閹峰湱绱撴担闈涘鐎光偓閹间礁钃熼柍鈺佸暞婵挳鏌涘┑鍡楊伌闁哄棭鍙冮幃?
+            // 闂傚倸鍊搁崐鐑芥倿閿曞倹鍎戠憸鐗堝笒閸ㄥ倸鈹戦悩瀹犲缂佹劖顨婇弻鐔兼偋閸喓鍑￠梺鎼炲妼閸婂綊骞堥妸銉庣喖宕归鎯у缚闂備焦濞婇弨鍗灻洪悢鍏煎亗妞ゆ劧绠戦悙濠囨煏婵犲繗鍚傞柟宄版贡缁辨挻鎷呴棃娑橆瀴閻庡厜鍋撻柟闂寸閽冪喖鏌嶉埡浣告殲濠殿垱鎸抽弻娑樷攽閸℃浼岄梺鍝勬－閸欏啴骞?
             srand(42);
             for (long long i = 0; i < (long long)ns * nf; i++) {
                 X_synth[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0;
             }
             for (int i = 0; i < ns; i++) {
-                // 缂傚倸鍊搁崐鐑芥嚄閼稿灚鍙忔い鎾卞灩绾惧鏌熼崜褏甯涢柣鎾存礃娣囧﹪濡堕崟顓炲缂備讲鍋撻柛顐ゅ枔缁犻箖鏌涢銈呮瀻闁诲骏濡囩槐鎺楀磼濮樻瘷銈吤归悪鍛暤闁圭锕ュ鍕沪缁嬪じ澹曢梺鐓庮潟閸婃澹曢崗绗轰簻闁规澘澧庣粙缁樸亜椤愶綆娈曢柕鍥у椤㈡洟濮€閳哄倵鏋呴柣?
+                // 缂傚倸鍊搁崐鎼佸磹閻戣姤鍤勯柤绋跨仛閸欏繑銇勯幘鍗炵仼缁炬儳顭烽弻鐔煎礈瑜忕敮娑㈡煟閹惧瓨绀冨ǎ鍥э躬婵″爼宕熼鐐差瀴缂傚倷璁查崑鎾绘煕椤愩倕鏋旂紒鐘荤畺閺屾盯顢曢妶鍛€婚梺璇查獜婵″洨妲愰幒妤€纾兼慨妯荤樂閵堝悿褰掓偑閸涱垳鏆ら梺鍦焾閿曘儱顕ラ崟顓濇勃缂佸銇樻竟鏇㈡⒑閻撳寒娼熼柛濠冾殘婢规洟宕楃粭杞扮盎闂佽婢樻晶搴ｇ矙缂佹ǜ浜滄い鎰剁秵濞堟洟鏌曢崶褍顏い銏℃礋婵偓闁冲搫鍊甸弸鍛存煟?
                 y_synth[i] = (X_synth[(long long)i * nf] > 0) ? 1 : 0;
             }
 
-            // ===== SGX 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘?=====
+            // ===== SGX 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮?=====
             double sgx_time = 0;
             int sgx_success = 0;
             auto sgx_start = std::chrono::high_resolution_clock::now();
@@ -3696,7 +3970,7 @@ int SGX_CDECL main(int argc, char* argv[]) {
             sgx_time = std::chrono::duration_cast<std::chrono::milliseconds>(sgx_end - sgx_start).count();
             sgx_success = (ret_train == SGX_SUCCESS) ? 1 : 0;
 
-            // ===== Baseline 闂傚倷娴囧畷鍨叏瀹曞洦顐介柨鐔哄Т閸屻劑鏌涢幘妤€鍟悘?=====
+            // ===== Baseline 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲﹂浠嬫煥閻斿搫孝闁稿被鍔戦弻娑㈠箻濡も偓閸燁偊鎮?=====
             double* bs_w = (double*)malloc(nf * sizeof(double));
             double  bs_b = 0;
             auto bs_start = std::chrono::high_resolution_clock::now();
